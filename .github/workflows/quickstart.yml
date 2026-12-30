@@ -71,11 +71,15 @@ jobs:
       - name: The installers are there
         run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
 
-      - name: Install the game
+      - name: Install the game, then uninstall it
         run: |
-          sudo installer -pkg "$RUNNER_TEMP"/quickstart/my-game/dist/YourGame-*.pkg -target /
-          test -x /Applications/YourGame.app/Contents/MacOS/YourGame
-          test -s /Applications/YourGame.app/Contents/Resources/THIRD_PARTY_LICENSES.txt
+          cd "$RUNNER_TEMP/quickstart/my-game/dist"
+          app=/Applications/YourGame.app
+          sudo installer -pkg YourGame-*.pkg -target /
+          test -x "$app/Contents/MacOS/YourGame"
+          test -s "$app/Contents/Resources/THIRD_PARTY_LICENSES.txt"
+          sudo installer -pkg "Uninstall YourGame"-*.pkg -target /
+          if [ -e "$app" ]; then echo "$app is still there"; exit 1; fi
 
   windows:
     name: Windows, ${{ matrix.route }}, ${{ matrix.shell }}
@@ -118,12 +122,22 @@ jobs:
         shell: bash
         run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
 
-      - name: Install the game
+      - name: Install the game, then uninstall it
         run: |
-          $msi = (Get-ChildItem "$env:RUNNER_TEMP\quickstart\my-game\dist\*-en.msi").FullName
-          $log = "$env:RUNNER_TEMP\install.log"
-          $p = Start-Process msiexec -ArgumentList "/i", "`"$msi`"", "/qn", "/l*v", "`"$log`"" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { Get-Content $log -Tail 80; throw "msiexec: $($p.ExitCode)" }
-          foreach ($file in "YourGame.exe", "THIRD_PARTY_LICENSES.txt") {
-            if (-not (Test-Path "$env:ProgramFiles\YourGame\$file")) { throw "$file is missing" }
+          $game = "$env:ProgramFiles\YourGame"
+          $log = "$env:RUNNER_TEMP\msiexec.log"
+          function Run-Msi($action, $msi) {
+            $p = Start-Process msiexec -ArgumentList $action, "`"$($msi.FullName)`"", "/qn", "/l*v", "`"$log`"" -Wait -PassThru
+            if ($p.ExitCode -ne 0) { Get-Content $log -Tail 80; throw "msiexec $action $($msi.Name): $($p.ExitCode)" }
+          }
+          $all = @(Get-ChildItem "$env:RUNNER_TEMP\quickstart\my-game\dist\*.msi")
+          if ($all.Count -ne 2) { throw "expected 2 .msi files, found $($all.Count)" }
+          foreach ($msi in $all) {
+            Run-Msi "/i" $msi
+            foreach ($file in "YourGame.exe", "THIRD_PARTY_LICENSES.txt") {
+              if (-not (Test-Path "$game\$file")) { throw "$file is missing after installing $($msi.Name)" }
+            }
+            Run-Msi "/x" $msi
+            if (Test-Path $game) { throw "$game is still there after uninstalling $($msi.Name)" }
+            Write-Host "$($msi.Name): installed and uninstalled"
           }
