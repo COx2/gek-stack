@@ -12,6 +12,7 @@ function Fail([string] $message) {
   throw $message
 }
 
+Write-Host "$(Get-Date -Format T) starting the game"
 $game = Start-Process $Exe -PassThru
 $null = $game.Handle  # without this, Windows PowerShell can't tell the exit code later
 
@@ -23,6 +24,7 @@ for ($i = 0; $i -lt 60; $i++) {
 }
 if ($game.MainWindowHandle -eq 0) { Fail "the game showed no window" }
 
+Write-Host "$(Get-Date -Format T) the window is there"
 Start-Sleep 5
 if ($game.HasExited) { Fail "the game ended by itself (exit code $($game.ExitCode))" }
 try {
@@ -35,6 +37,7 @@ try {
   Write-Host "no picture this time: $_"
 }
 
+Write-Host "$(Get-Date -Format T) closing the window"
 if (-not $game.CloseMainWindow()) { Fail "the window can't be closed" }
 if (-not $game.WaitForExit(30000)) { Fail "the game didn't quit" }
 if ($game.ExitCode -ne 0) { Fail "the game ended with exit code $($game.ExitCode)" }

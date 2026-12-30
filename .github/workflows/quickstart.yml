@@ -139,7 +139,10 @@ jobs:
           $game = "$env:ProgramFiles\YourGame"
           $log = "$env:RUNNER_TEMP\msiexec.log"
           function Run-Msi($action, $msi) {
-            $p = Start-Process msiexec -ArgumentList $action, "`"$($msi.FullName)`"", "/qn", "/l*v", "`"$log`"" -Wait -PassThru
+            Write-Host "$(Get-Date -Format T) msiexec $action $($msi.Name)"
+            $p = Start-Process msiexec -ArgumentList $action, "`"$($msi.FullName)`"", "/qn", "/l*v", "`"$log`"" -PassThru
+            $null = $p.Handle  # without this, Windows PowerShell can't tell the exit code later
+            if (-not $p.WaitForExit(120000)) { Get-Content $log -Tail 80; throw "msiexec $action $($msi.Name) didn't end in 2 minutes" }
             if ($p.ExitCode -ne 0) { Get-Content $log -Tail 80; throw "msiexec $action $($msi.Name): $($p.ExitCode)" }
           }
           $all = @(Get-ChildItem "$env:RUNNER_TEMP\quickstart\my-game\dist\*.msi")
