@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="GEK Stack。作って、渡して、遊んでもらう。" font-family="system-ui,-apple-system,'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif">
+<rect width="1280" height="640" fill="#fff"/>
+<text x="60" y="130" font-size="76" font-weight="700" fill="#15181b">作って、渡して、遊んでもらう。</text>
+<text x="64" y="196" font-size="36" font-weight="400" fill="#5c6166">Make it. Share it. Get it played.</text>
+<rect x="0" y="250" width="427" height="270" fill="#00add8"/>
+<text x="56" y="426" font-size="176" font-weight="700" fill="#15181b">G</text>
+<text x="64" y="484" font-size="36" font-weight="700" fill="#15181b">Go</text>
+<rect x="427" y="250" width="426" height="270" fill="#db5620"/>
+<text x="459" y="426" font-size="176" font-weight="700" fill="#15181b">E</text>
+<text x="467" y="484" font-size="36" font-weight="700" fill="#15181b">Ebitengine</text>
+<rect x="853" y="250" width="427" height="270" fill="#1a47b8"/>
+<text x="885" y="426" font-size="176" font-weight="700" fill="#fff">K</text>
+<text x="893" y="484" font-size="36" font-weight="700" fill="#fff">Kompou</text>
+<rect y="520" width="1280" height="120" fill="#15181b"/>
+<text x="64" y="594" font-size="42" font-weight="700" fill="#fff">GEK Stack</text>
+<text x="1216" y="592" font-size="28" font-weight="400" fill="#fff" text-anchor="end">Sunday code, Windows and Mac installers.</text>
+</svg>
