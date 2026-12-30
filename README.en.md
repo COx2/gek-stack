@@ -6,11 +6,13 @@
 
 ![GEK Stack: write it in Go, run it with Ebitengine, turn it into Windows and Mac installers with Kompou](docs/images/gek.en.svg)
 
-You wrote a small game on Sunday, and you want your friends to play it, whether they use Windows or a Mac. GEK Stack is a set of tools and habits for that: write it in Go, run it with Ebitengine, and turn it into installers with Kompou.
+You wrote a small game on Sunday, and now your friends are playing it, on Windows and on their Macs. I'd love for anyone to be able to enjoy that feeling, so I put the tools and the know-how together in one place. That's GEK Stack.
+
+You write the game in Go, run it with Ebitengine, and turn it into installers with Kompou.
 
 ## Quick start
 
-Let's go all the way to the installers first. Copy the commands, paste them, and that's it.
+Let's start by going all the way to finished installers. Just copy the commands and paste them in. You don't need to understand them yet.
 
 ### Mac, with Homebrew
 
@@ -37,9 +39,9 @@ curl -fL -o /tmp/go.pkg "https://go.dev/dl/go1.27.5.darwin-$(uname -m | sed s/x8
 sudo installer -pkg /tmp/go.pkg -target /
 ```
 
-When it asks for a password, type the one you log in to your Mac with. Nothing appears as you type, but it is being entered.
+When it asks for a password, type the one you log in to your Mac with. Nothing appears as you type, but don't worry, it's being entered.
 
-Then **open a new Terminal window** and paste the rest.
+When that's done, **open a new Terminal window** and paste the rest.
 
 ```sh
 curl -fsSL https://github.com/COx2/gek-stack/archive/refs/heads/main.tar.gz | tar xz
@@ -51,19 +53,19 @@ open dist
 
 ### Windows
 
-Open PowerShell and get the tools first.
+Open PowerShell or Command Prompt, whichever you like. The commands are the same in both. Let's get the tools first.
 
-```powershell
+```bat
 winget install -e --source winget --id GoLang.Go
 winget install -e --source winget --id Git.Git
-irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex
+powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex"
 ```
 
-Then **open a new PowerShell window** and paste the rest.
+When that's done, **open a new window** and paste the rest.
 
-```powershell
+```bat
 git clone https://github.com/COx2/gek-stack
-Copy-Item -Recurse gek-stack\template my-game
+xcopy /E /I gek-stack\template my-game
 cd my-game
 scripts\build.bat
 explorer dist
@@ -71,7 +73,7 @@ explorer dist
 
 ### There they are
 
-The folder that opens has the installers for both Windows and the Mac. One computer is enough to build them all, whichever system it runs.
+The folder that opens has installers for both Windows and the Mac, all made on your one computer. It works the same way from either system.
 
 ```text
 dist/
@@ -82,35 +84,37 @@ dist/
 └── Uninstall YourGame-0.1.0-macos-universal.pkg
 ```
 
-Inside is a small one-button game. Open the one for your computer and give it a try.
+Inside is a small one-button game. Open the installer for your computer and have a go.
 
 ![The template game: run around a white ring, avoid the red spikes and collect the yellow stars](docs/images/yourgame.png)
 
 - The first build takes a little longer, because it downloads the libraries.
-- You don't need to install Ebitengine. Go fetches it for you.
-- If something doesn't install, or you don't use winget, get [Go](https://go.dev/dl/) 1.27.5 or later, [Kompou](https://cocotone.github.io/kompou/) 1.4.3 or later and [Git](https://git-scm.com/) from their own pages.
+- There's no need to install Ebitengine. Go fetches it for you.
+- If something won't install, or you'd rather not use winget, you can get [Go](https://go.dev/dl/) 1.27.5 or later, [Kompou](https://cocotone.github.io/kompou/) 1.4.3 or later and [Git](https://git-scm.com/) from their own pages.
 
-From here on, you turn it into a game of your own.
+If you've made it this far, the hard part is over. From here on, you're turning it into a game of your own.
 
 ## 1. Make it
 
-In the `my-game` folder, this starts the game right away, without making installers.
+While you're working on the game, you don't have to make installers every time. Run this in the `my-game` folder and it starts right away.
 
 ```sh
 go run .
 ```
 
-If your Mac says that no developer tools were found, run it like this. It works without Apple's developer tools.
+If your Mac says that no developer tools were found, try it like this instead. You don't need to install Apple's developer tools.
 
 ```sh
 CGO_ENABLED=0 go run .
 ```
 
-The graphics, the sounds and the icon are all short pieces of code. Change a color, add more spikes, or replace the whole game. Start wherever you like.
+The graphics, the sounds and the icon are all short pieces of code. Try changing a color, add a few more spikes, or turn it into a completely different game. There's no wrong place to start, so go with whatever catches your eye.
 
 ## 2. Share it
 
-Open `app.json` and write the name of your game (`name`), your own name (`maker`) and an ID that only you use (`identifier`, such as `io.github.<your user name>.<your game>`). Use plain Latin letters in `name` and `maker` if you want the English `.msi`. Then build again.
+Open `app.json` and fill in the name of your game (`name`), your own name (`maker`) and an ID that only you use (`identifier`, such as `io.github.<your user name>.<your game>`). If you'd like the English `.msi` too, please use plain Latin letters in `name` and `maker`.
+
+Then all that's left is to build again.
 
 ```sh
 scripts/build.sh       # Mac
@@ -119,19 +123,21 @@ scripts\build.bat      # Windows
 
 ## 3. Get it played
 
-Send the `.msi` to people on Windows and the `.dmg` to people on a Mac.
+Send the `.msi` to your friends on Windows and the `.dmg` to your friends on a Mac.
 
-An installer made by an individual usually brings up a warning about an unknown developer. It looks alarming to someone who doesn't expect it, so tell people beforehand. Here is a message you can send:
+An installer made by an individual usually brings up a warning about an unknown developer. Nothing is wrong with your game, but the warning can be a little unsettling if you don't see it coming, so it's kind to mention it beforehand. Here's a message you're welcome to use, in your own words if you like:
 
-> This is a game I made. It isn't signed, so your computer will show a warning. Please go on only if you got the file directly from me.
+> I made a game, and I'd be happy if you gave it a try! I made it on my own and it isn't signed, so your computer will show a warning. Please go on only if you got the file directly from me.
 >
 > **Windows:** Open the file. When "Windows protected your PC" appears, choose "More info", then "Run anyway".
 >
 > **Mac:** Open the .pkg in the .dmg and close the warning. Then open System Settings > Privacy & Security, scroll down and choose "Open Anyway".
+>
+> If it still won't open, your computer's settings are probably blocking it. Please leave them as they are and just let me know.
 
-**Not everyone can open an unsigned installer.** On Windows 11 PCs where Smart App Control is on, unsigned files are generally blocked with no button to continue, and computers managed by a company or a school may refuse them too. Don't ask anyone to turn their protection off for a game.
+There's one thing I'd like you to know: **not everyone can open an unsigned installer.** On Windows 11 PCs where Smart App Control is on, unsigned files are generally blocked with no button to continue, and computers managed by a company or a school may refuse them too. Please don't ask anyone to turn their protection off for a game. Playing it together on your computer is fun, too.
 
-Signing lets more people open it. For the Mac it takes the Apple Developer Program (99 USD a year). For Windows it takes a certificate from a certificate authority, or Microsoft's Artifact Signing (individuals in the USA and Canada only). The build takes a [Kompou signing file](https://github.com/cocotone/kompou/blob/main/docs/signing.md) for each system:
+When you want to reach those people as well, you can sign your installers. It costs money, so there's no need to have it ready when you're just starting out. For the Mac it takes the Apple Developer Program (99 USD a year). For Windows it takes a certificate from a certificate authority, or Microsoft's Artifact Signing (individuals in the USA and Canada only). Once you have a certificate, give the build a [Kompou signing file](https://github.com/cocotone/kompou/blob/main/docs/signing.md) for each system:
 
 ```sh
 SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/build.sh
@@ -148,21 +154,21 @@ SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/bu
 - **Code-made assets**: the graphics and sounds are code, too.
 - **One-command build**: one command makes everything you hand out.
 
-These are suggestions that made things easier for me, not rules. Replace whatever doesn't suit you.
+None of these are rules. They're just things that made life easier for me, so please feel free to swap out whatever doesn't suit you.
 
-The documents in [docs/](docs/) and the comments in the template are in Japanese for now.
+The documents in [docs/](docs/) and the comments in the template are only in Japanese for now. Sorry about that!
 
 ## Supported systems
 
-Windows and macOS today. Linux is planned next. The web and phones are out of scope.
+GEK Stack works for Windows and macOS today, and Linux is planned next. I'm afraid it doesn't cover the web or phones.
 
 ## About this place
 
-This is a personal hobby project. Replies can be slow, and some requests won't be possible. If you make something with GEK Stack, I'd love to hear about it in an issue.
+This is a personal hobby project. I may be slow to reply, and I can't promise to do everything I'm asked, so thank you for being patient with me. If you make something with GEK Stack, however small, I'd be delighted to hear about it in an issue.
 
-Kompou is a tool that I develop as my business. It is open source under the MIT License and free to use. I started GEK Stack to have as much fun with it as I can in my own hobby.
+Kompou is a tool that I develop as my business. It's open source under the MIT License, and free for everyone to use. I started GEK Stack to have as much fun with it as I can in my own hobby.
 
 ## License
 
-- [template/](template/) is under [0BSD](template/LICENSE). A game you make from it doesn't have to mention GEK Stack or keep the copyright notice. Delete its `LICENSE` or replace it with your own.
+- [template/](template/) is under [0BSD](template/LICENSE). A game you make from it doesn't have to mention GEK Stack or keep the copyright notice, so please use it without a second thought. Just remember to delete the copied `LICENSE` or replace it with your own.
 - Everything else, the documents and the figures, is under the [MIT License](LICENSE).

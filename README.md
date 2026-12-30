@@ -53,19 +53,19 @@ open dist
 
 ### Windows
 
-PowerShell を開いて、まずは道具をそろえます。
+PowerShell でも、コマンド プロンプトでも、お好きなほうを開いてください。貼り付ける内容は同じです。まずは道具をそろえます。
 
-```powershell
+```bat
 winget install -e --source winget --id GoLang.Go
 winget install -e --source winget --id Git.Git
-irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex
+powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex"
 ```
 
-終わったら、**PowerShell を開き直してから**、続きを貼り付けてください。
+終わったら、**ウィンドウを開き直してから**、続きを貼り付けてください。
 
-```powershell
+```bat
 git clone https://github.com/COx2/gek-stack
-Copy-Item -Recurse gek-stack\template my-game
+xcopy /E /I gek-stack\template my-game
 cd my-game
 scripts\build.bat
 explorer dist
