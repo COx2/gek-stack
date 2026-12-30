@@ -1,0 +1,129 @@
+# Runs the commands of the Quick start in the README on Macs and Windows PCs.
+# The commands come from the README itself, so the two can't drift apart. Nothing is signed.
+name: Quick start
+
+on:
+  push:
+    branches: [main]
+    paths: ["README*.md", "template/**", ".github/**"]
+  pull_request:
+    paths: ["README*.md", "template/**", ".github/**"]
+  schedule:
+    - cron: "23 3 * * 1" # every Monday, because the tools we download change, too
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: Same commands in every language
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          for block in "sh 1" "sh 2" "sh 3" "bat 1" "bat 2" "bat 3" "bat 4" "text 1"; do
+            read -r lang n <<< "$block"
+            japanese=$(.github/scripts/quickstart.sh "$lang" "$n")
+            [ -n "$japanese" ]
+            for readme in README.en.md README.zh-CN.md; do
+              diff <(echo "$japanese") <(.github/scripts/quickstart.sh "$lang" "$n" "$readme")
+            done
+          done
+
+  mac:
+    name: Mac, ${{ matrix.route }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [with Homebrew, without Homebrew]
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir "$RUNNER_TEMP/quickstart"
+
+      # The Go that comes with the runner is in the tool cache, so we leave that out of PATH.
+      - name: Quick start, with Homebrew
+        if: matrix.route == 'with Homebrew'
+        run: |
+          .github/scripts/quickstart.sh sh 1 > "$RUNNER_TEMP/block"
+          PATH=$(tr ':' '\n' <<< "$PATH" | grep -v -F "$RUNNER_TOOL_CACHE" | paste -s -d : -)
+          if command -v go kompou; then exit 1; fi
+          cd "$RUNNER_TEMP/quickstart"
+          env -u GITHUB_PATH -u HOMEBREW_NO_AUTO_UPDATE zsh -e -x "$RUNNER_TEMP/block"
+
+      # A new Terminal window starts from an empty environment, where the runner's tools are out of sight.
+      - name: Quick start, without Homebrew
+        if: matrix.route == 'without Homebrew'
+        run: |
+          (echo "set -x"; .github/scripts/quickstart.sh sh 2) > "$RUNNER_TEMP/block-1"
+          (echo "set -x"; .github/scripts/quickstart.sh sh 3) > "$RUNNER_TEMP/block-2"
+          window() {
+            env -i HOME="$HOME" USER="$USER" LOGNAME="$USER" SHELL=/bin/zsh TERM=xterm-256color \
+              zsh -l -i -e "$@" < /dev/null
+          }
+          cd "$RUNNER_TEMP/quickstart"
+          if window -c 'command -v go || command -v kompou'; then exit 1; fi
+          window "$RUNNER_TEMP/block-1"
+          window "$RUNNER_TEMP/block-2"
+
+      - name: The installers are there
+        run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
+
+      - name: Install the game
+        run: |
+          sudo installer -pkg "$RUNNER_TEMP"/quickstart/my-game/dist/YourGame-*.pkg -target /
+          test -x /Applications/YourGame.app/Contents/MacOS/YourGame
+          test -s /Applications/YourGame.app/Contents/Resources/THIRD_PARTY_LICENSES.txt
+
+  windows:
+    name: Windows, ${{ matrix.route }}, ${{ matrix.shell }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [with winget, without winget]
+        shell: [cmd, powershell]
+    defaults:
+      run:
+        shell: powershell
+    env:
+      SHELL_NAME: ${{ matrix.shell }}
+      NO_WINGET: ${{ matrix.route == 'without winget' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Take the commands from the README
+        shell: bash
+        run: |
+          first=1
+          if [ "$NO_WINGET" = true ]; then first=3; fi
+          .github/scripts/quickstart.sh bat "$first" > "$RUNNER_TEMP/block-1"
+          .github/scripts/quickstart.sh bat "$((first + 1))" > "$RUNNER_TEMP/block-2"
+          mkdir "$RUNNER_TEMP/quickstart"
+
+      - name: Quick start, the tools
+        run: |
+          cd "$env:RUNNER_TEMP\quickstart"
+          & "$env:GITHUB_WORKSPACE\.github\scripts\quickstart.ps1" $env:SHELL_NAME "$env:RUNNER_TEMP\block-1" -First -HideGit:($env:NO_WINGET -eq "true")
+
+      - name: Quick start, the build
+        run: |
+          cd "$env:RUNNER_TEMP\quickstart"
+          & "$env:GITHUB_WORKSPACE\.github\scripts\quickstart.ps1" $env:SHELL_NAME "$env:RUNNER_TEMP\block-2" -HideGit:($env:NO_WINGET -eq "true")
+
+      - name: The installers are there
+        shell: bash
+        run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
+
+      - name: Install the game
+        run: |
+          $msi = (Get-ChildItem "$env:RUNNER_TEMP\quickstart\my-game\dist\*-en.msi").FullName
+          $log = "$env:RUNNER_TEMP\install.log"
+          $p = Start-Process msiexec -ArgumentList "/i", "`"$msi`"", "/qn", "/l*v", "`"$log`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content $log -Tail 80; throw "msiexec: $($p.ExitCode)" }
+          foreach ($file in "YourGame.exe", "THIRD_PARTY_LICENSES.txt") {
+            if (-not (Test-Path "$env:ProgramFiles\YourGame\$file")) { throw "$file is missing" }
+          }
