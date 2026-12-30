@@ -1,0 +1,168 @@
+# Runs the commands of the Quick start in the README on Macs and Windows PCs.
+# The commands come from the README itself, so the two can't drift apart. Nothing is signed.
+name: Quick start
+
+on:
+  push:
+    branches: [main]
+    paths: ["README*.md", "template/**", ".github/**"]
+  pull_request:
+    paths: ["README*.md", "template/**", ".github/**"]
+  schedule:
+    - cron: "23 3 * * 1" # every Monday, because the tools we download change, too
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: Same commands in every language
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          for block in "sh 1" "sh 2" "sh 3" "bat 1" "bat 2" "bat 3" "bat 4" "text 1"; do
+            read -r lang n <<< "$block"
+            japanese=$(.github/scripts/quickstart.sh "$lang" "$n")
+            [ -n "$japanese" ]
+            for readme in README.en.md README.zh-CN.md; do
+              diff <(echo "$japanese") <(.github/scripts/quickstart.sh "$lang" "$n" "$readme")
+            done
+          done
+
+  mac:
+    name: Mac, ${{ matrix.route }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [with Homebrew, without Homebrew]
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir "$RUNNER_TEMP/quickstart"
+
+      # The Go that comes with the runner is in the tool cache, so we leave that out of PATH.
+      - name: Quick start, with Homebrew
+        if: matrix.route == 'with Homebrew'
+        run: |
+          .github/scripts/quickstart.sh sh 1 > "$RUNNER_TEMP/block"
+          PATH=$(tr ':' '\n' <<< "$PATH" | grep -v -F "$RUNNER_TOOL_CACHE" | paste -s -d : -)
+          if command -v go kompou; then exit 1; fi
+          cd "$RUNNER_TEMP/quickstart"
+          env -u GITHUB_PATH -u HOMEBREW_NO_AUTO_UPDATE zsh -e -x "$RUNNER_TEMP/block"
+
+      # A new Terminal window starts from an empty environment, where the runner's tools are out of sight.
+      - name: Quick start, without Homebrew
+        if: matrix.route == 'without Homebrew'
+        run: |
+          (echo "set -x"; .github/scripts/quickstart.sh sh 2) > "$RUNNER_TEMP/block-1"
+          (echo "set -x"; .github/scripts/quickstart.sh sh 3) > "$RUNNER_TEMP/block-2"
+          window() {
+            env -i HOME="$HOME" USER="$USER" LOGNAME="$USER" SHELL=/bin/zsh TERM=xterm-256color \
+              zsh -l -i -e "$@" < /dev/null
+          }
+          cd "$RUNNER_TEMP/quickstart"
+          if window -c 'command -v go || command -v kompou'; then exit 1; fi
+          window "$RUNNER_TEMP/block-1"
+          window "$RUNNER_TEMP/block-2"
+
+      - name: The installers are there
+        run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
+
+      - name: Install the game, play it, then uninstall it
+        timeout-minutes: 10
+        run: |
+          cd "$RUNNER_TEMP/quickstart/my-game/dist"
+          app=/Applications/YourGame.app
+          sudo installer -pkg YourGame-*.pkg -target /
+          test -x "$app/Contents/MacOS/YourGame"
+          test -s "$app/Contents/Resources/THIRD_PARTY_LICENSES.txt"
+          "$GITHUB_WORKSPACE/.github/scripts/play.sh" "$app" "$RUNNER_TEMP/mac.png"
+          sudo installer -pkg "Uninstall YourGame"-*.pkg -target /
+          if [ -e "$app" ]; then echo "$app is still there"; exit 1; fi
+
+      - name: Keep the pictures of the game
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Mac, ${{ matrix.route }}
+          path: ${{ runner.temp }}/*.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  windows:
+    name: Windows, ${{ matrix.route }}, ${{ matrix.shell }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [with winget, without winget]
+        shell: [cmd, powershell]
+    defaults:
+      run:
+        shell: powershell
+    env:
+      SHELL_NAME: ${{ matrix.shell }}
+      NO_WINGET: ${{ matrix.route == 'without winget' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Take the commands from the README
+        shell: bash
+        run: |
+          first=1
+          if [ "$NO_WINGET" = true ]; then first=3; fi
+          .github/scripts/quickstart.sh bat "$first" > "$RUNNER_TEMP/block-1"
+          .github/scripts/quickstart.sh bat "$((first + 1))" > "$RUNNER_TEMP/block-2"
+          mkdir "$RUNNER_TEMP/quickstart"
+
+      - name: Quick start, the tools
+        run: |
+          cd "$env:RUNNER_TEMP\quickstart"
+          & "$env:GITHUB_WORKSPACE\.github\scripts\quickstart.ps1" $env:SHELL_NAME "$env:RUNNER_TEMP\block-1" -First -HideGit:($env:NO_WINGET -eq "true")
+
+      - name: Quick start, the build
+        run: |
+          cd "$env:RUNNER_TEMP\quickstart"
+          & "$env:GITHUB_WORKSPACE\.github\scripts\quickstart.ps1" $env:SHELL_NAME "$env:RUNNER_TEMP\block-2" -HideGit:($env:NO_WINGET -eq "true")
+
+      - name: The installers are there
+        shell: bash
+        run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
+
+      - name: Install the game, play it, then uninstall it
+        timeout-minutes: 10
+        run: |
+          $game = "$env:ProgramFiles\YourGame"
+          $log = "$env:RUNNER_TEMP\msiexec.log"
+          function Run-Msi($action, $msi) {
+            Write-Host "$(Get-Date -Format T) msiexec $action $($msi.Name)"
+            $p = Start-Process msiexec -ArgumentList $action, "`"$($msi.FullName)`"", "/qn", "/l*v", "`"$log`"" -PassThru
+            $null = $p.Handle  # without this, Windows PowerShell can't tell the exit code later
+            if (-not $p.WaitForExit(120000)) { Get-Content $log -Tail 80; throw "msiexec $action $($msi.Name) didn't end in 2 minutes" }
+            if ($p.ExitCode -ne 0) { Get-Content $log -Tail 80; throw "msiexec $action $($msi.Name): $($p.ExitCode)" }
+          }
+          $all = @(Get-ChildItem "$env:RUNNER_TEMP\quickstart\my-game\dist\*.msi")
+          if ($all.Count -ne 2) { throw "expected 2 .msi files, found $($all.Count)" }
+          foreach ($msi in $all) {
+            Run-Msi "/i" $msi
+            foreach ($file in "YourGame.exe", "THIRD_PARTY_LICENSES.txt") {
+              if (-not (Test-Path "$game\$file")) { throw "$file is missing after installing $($msi.Name)" }
+            }
+            & "$env:GITHUB_WORKSPACE\.github\scripts\play.ps1" "$game\YourGame.exe" "$env:RUNNER_TEMP\$($msi.BaseName).png"
+            Run-Msi "/x" $msi
+            if (Test-Path $game) { throw "$game is still there after uninstalling $($msi.Name)" }
+            Write-Host "$($msi.Name): installed, played and uninstalled"
+          }
+
+      - name: Keep the pictures of the game
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Windows, ${{ matrix.route }}, ${{ matrix.shell }}
+          path: ${{ runner.temp }}/*.png
+          if-no-files-found: ignore
+          retention-days: 14
