@@ -51,7 +51,7 @@ scripts/build.sh
 open dist
 ```
 
-### Windows
+### Windows（winget があるとき）
 
 PowerShell でも、コマンド プロンプトでも、お好きなほうを開いてください。貼り付ける内容は同じです。まずは道具をそろえます。
 
@@ -66,6 +66,27 @@ powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/instal
 ```bat
 git clone https://github.com/COx2/gek-stack
 xcopy /E /I gek-stack\template my-game
+cd my-game
+scripts\build.bat
+explorer dist
+```
+
+### Windows（winget がないとき）
+
+「winget が見つからない」という内容のメッセージが出ても大丈夫です。Kompou と Go を、それぞれの公式の配布元から直接入れます。こちらも、PowerShell とコマンド プロンプトのどちらでも使えます。
+
+```bat
+powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex"
+curl.exe -fLo go.msi https://go.dev/dl/go1.27.5.windows-amd64.msi
+msiexec /i go.msi /passive
+```
+
+「変更を加えることを許可しますか？」と聞かれたら、内容を確かめて「はい」を選んでください。Go のインストール画面が閉じたら、**ウィンドウを開き直してから**、続きを貼り付けてください。Git を入れる必要はありません。
+
+```bat
+curl.exe -fLo gek-stack.zip https://github.com/COx2/gek-stack/archive/refs/heads/main.zip
+tar -xf gek-stack.zip
+xcopy /E /I gek-stack-main\template my-game
 cd my-game
 scripts\build.bat
 explorer dist
@@ -90,7 +111,7 @@ dist/
 
 - はじめてのビルドでは、ライブラリをダウンロードするので少し時間がかかります。
 - Ebitengine を入れる作業は要りません。Go が自動で用意してくれます。
-- うまく入らないときや、winget を使わないときは、[Go](https://go.dev/dl/) 1.27.5 以降、[Kompou](https://cocotone.github.io/kompou/) 1.4.3 以降、[Git](https://git-scm.com/) を、それぞれのページから入れてください。
+- うまく入らないときは、[Go](https://go.dev/dl/) 1.27.5 以降、[Kompou](https://cocotone.github.io/kompou/) 1.4.3 以降、[Git](https://git-scm.com/) を、それぞれのページから入れてください。
 
 ここまでできたら、あとは中身を自分のゲームに変えていくだけです。
 

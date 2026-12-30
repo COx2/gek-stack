@@ -51,7 +51,7 @@ scripts/build.sh
 open dist
 ```
 
-### Windows
+### Windows, with winget
 
 Open PowerShell or Command Prompt, whichever you like. The commands are the same in both. Let's get the tools first.
 
@@ -66,6 +66,27 @@ When that's done, **open a new window** and paste the rest.
 ```bat
 git clone https://github.com/COx2/gek-stack
 xcopy /E /I gek-stack\template my-game
+cd my-game
+scripts\build.bat
+explorer dist
+```
+
+### Windows, without winget
+
+If it says that winget can't be found, that's all right. This gets Kompou and Go straight from their official sources. It works in both PowerShell and Command Prompt, too.
+
+```bat
+powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex"
+curl.exe -fLo go.msi https://go.dev/dl/go1.27.5.windows-amd64.msi
+msiexec /i go.msi /passive
+```
+
+When Windows asks whether to allow changes, have a look and choose "Yes". Once the Go installer has closed, **open a new window** and paste the rest. You don't need to install Git.
+
+```bat
+curl.exe -fLo gek-stack.zip https://github.com/COx2/gek-stack/archive/refs/heads/main.zip
+tar -xf gek-stack.zip
+xcopy /E /I gek-stack-main\template my-game
 cd my-game
 scripts\build.bat
 explorer dist
@@ -90,7 +111,7 @@ Inside is a small one-button game. Open the installer for your computer and have
 
 - The first build takes a little longer, because it downloads the libraries.
 - There's no need to install Ebitengine. Go fetches it for you.
-- If something won't install, or you'd rather not use winget, you can get [Go](https://go.dev/dl/) 1.27.5 or later, [Kompou](https://cocotone.github.io/kompou/) 1.4.3 or later and [Git](https://git-scm.com/) from their own pages.
+- If something won't install, you can get [Go](https://go.dev/dl/) 1.27.5 or later, [Kompou](https://cocotone.github.io/kompou/) 1.4.3 or later and [Git](https://git-scm.com/) from their own pages.
 
 If you've made it this far, the hard part is over. From here on, you're turning it into a game of your own.
 
@@ -112,7 +133,7 @@ The graphics, the sounds and the icon are all short pieces of code. Try changing
 
 ## 2. Share it
 
-Open `app.json` and fill in the name of your game (`name`), your own name (`maker`) and an ID that only you use (`identifier`, such as `io.github.<your user name>.<your game>`). If you'd like the English `.msi` too, please use plain Latin letters in `name` and `maker`.
+Open `app.json` and fill in the name of your game (`name`), your own name (`maker`) and an ID that only you use (`identifier`, such as `io.github.<your user name>.<your game>`). There's more about each of them in [How the template is laid out](docs/CONVENTIONS.en.md#appjson). If you'd like the English `.msi` too, please use plain Latin letters in `name` and `maker`.
 
 Then all that's left is to build again.
 
@@ -137,11 +158,7 @@ An installer made by an individual usually brings up a warning about an unknown 
 
 There's one thing I'd like you to know: **not everyone can open an unsigned installer.** On Windows 11 PCs where Smart App Control is on, unsigned files are generally blocked with no button to continue, and computers managed by a company or a school may refuse them too. Please don't ask anyone to turn their protection off for a game. Playing it together on your computer is fun, too.
 
-When you want to reach those people as well, you can sign your installers. It costs money, so there's no need to have it ready when you're just starting out. For the Mac it takes the Apple Developer Program (99 USD a year). For Windows it takes a certificate from a certificate authority, or Microsoft's Artifact Signing (individuals in the USA and Canada only). Once you have a certificate, give the build a [Kompou signing file](https://github.com/cocotone/kompou/blob/main/docs/signing.md) for each system:
-
-```sh
-SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/build.sh
-```
+When you want to reach those people as well, have a look at [Signing](docs/SIGNING.en.md). It costs money, so there's no need to have it ready when you're just starting out. There's also a longer guide to [sharing your game](docs/SHARING.en.md), whenever you'd like it.
 
 ## Three tools, two principles
 
@@ -156,7 +173,14 @@ SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/bu
 
 None of these are rules. They're just things that made life easier for me, so please feel free to swap out whatever doesn't suit you.
 
-The documents in [docs/](docs/) and the comments in the template are only in Japanese for now. Sorry about that!
+If you'd like to know a little more, these are for you.
+
+- [The thinking behind it](docs/PRINCIPLES.en.md): why I chose these three, and when another tool may suit you better
+- [How the template is laid out](docs/CONVENTIONS.en.md): the folders, and how a build works
+- [Sharing your game](docs/SHARING.en.md): what to tell people beforehand, and how they open it
+- [Signing](docs/SIGNING.en.md): how to reach more people, and what it costs
+
+The comments in the template and the messages of the build are only in Japanese for now. Sorry about that!
 
 ## Supported systems
 

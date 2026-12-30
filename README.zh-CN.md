@@ -51,7 +51,7 @@ scripts/build.sh
 open dist
 ```
 
-### Windows
+### Windows（可以使用 winget）
 
 打开 PowerShell 或“命令提示符”都可以，用你习惯的那个就好，粘贴的内容是一样的。我们先把工具准备好。
 
@@ -66,6 +66,27 @@ powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/instal
 ```bat
 git clone https://github.com/COx2/gek-stack
 xcopy /E /I gek-stack\template my-game
+cd my-game
+scripts\build.bat
+explorer dist
+```
+
+### Windows（不能使用 winget）
+
+如果提示找不到 winget，也没关系。下面的命令会从官方来源直接安装 Kompou 和 Go。同样，PowerShell 和“命令提示符”都可以用。
+
+```bat
+powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex"
+curl.exe -fLo go.msi https://go.dev/dl/go1.27.5.windows-amd64.msi
+msiexec /i go.msi /passive
+```
+
+如果 Windows 询问是否允许更改，请确认内容后选择“是”。等 Go 的安装窗口关闭之后，**请重新打开一个窗口**，再粘贴下面这段。不需要安装 Git。
+
+```bat
+curl.exe -fLo gek-stack.zip https://github.com/COx2/gek-stack/archive/refs/heads/main.zip
+tar -xf gek-stack.zip
+xcopy /E /I gek-stack-main\template my-game
 cd my-game
 scripts\build.bat
 explorer dist
@@ -90,7 +111,7 @@ dist/
 
 - 第一次构建需要下载程序库，会稍微久一点。
 - 不需要另外安装 Ebitengine，Go 会自动帮你准备好。
-- 如果安装不顺利，或者不使用 winget，请从各自的页面安装 [Go](https://go.dev/dl/) 1.27.5 或更高版本、[Kompou](https://cocotone.github.io/kompou/) 1.4.3 或更高版本，以及 [Git](https://git-scm.com/)。
+- 如果安装不顺利，请从各自的页面安装 [Go](https://go.dev/dl/) 1.27.5 或更高版本、[Kompou](https://cocotone.github.io/kompou/) 1.4.3 或更高版本，以及 [Git](https://git-scm.com/)。
 
 能做到这里，就已经很棒了。接下来，把它慢慢改成你自己的游戏就好。
 
@@ -112,7 +133,7 @@ CGO_ENABLED=0 go run .
 
 ## 2. 发出去
 
-打开 `app.json`，试着写上游戏的名字（`name`）、你的名字（`maker`），以及只有你使用的 ID（`identifier`，例如 `io.github.<用户名>.<游戏名>`）。写好之后，再构建一次就可以了。
+打开 `app.json`，试着写上游戏的名字（`name`）、你的名字（`maker`），以及只有你使用的 ID（`identifier`，例如 `io.github.<用户名>.<游戏名>`）。每一项的写法，在[模板的结构和约定](docs/CONVENTIONS.zh-CN.md#appjson)里有介绍。写好之后，再构建一次就可以了。
 
 ```sh
 scripts/build.sh       # Mac
@@ -137,11 +158,7 @@ scripts\build.bat      # Windows
 
 有一件事想先告诉你：**没有签名的安装包，并不是每个人都能打开。** 在启用了“智能应用控制”的 Windows 11 电脑上，未签名的文件原则上会被阻止，也没有继续打开的按钮。公司或学校管理的电脑也可能不允许打开。请不要为了一个游戏，让别人关掉系统的保护功能。见面时用你的电脑一起玩，也很开心。
 
-如果也想让这些朋友玩到，可以考虑给安装包签名。签名需要花钱，刚开始的时候不准备也没关系。Mac 需要加入 Apple Developer Program（每年 99 美元）。Windows 需要证书颁发机构的证书；微软的 Artifact Signing 目前只对美国和加拿大的个人开放。有了证书之后，构建时请为每个系统分别指定 [Kompou 的签名配置文件](https://github.com/cocotone/kompou/blob/main/docs/signing.md)：
-
-```sh
-SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/build.sh
-```
+如果也想让这些朋友玩到，可以看看[签名](docs/SIGNING.zh-CN.md)。签名需要花钱，刚开始的时候不准备也没关系。更详细的说明整理在[把游戏发给别人](docs/SHARING.zh-CN.md)里，需要时可以看看。
 
 ## 三个工具，两条原则
 
@@ -156,7 +173,14 @@ SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/bu
 
 这些都不是规定，只是我觉得“这样做比较轻松”的一点建议。有不合适的地方，请尽管换掉。
 
-[docs/](docs/) 里的文档和模板中的注释目前只有日文，还请见谅。
+如果想再多了解一点，也欢迎看看这些。
+
+- [我的想法](docs/PRINCIPLES.zh-CN.md)：为什么选这三个，以及其他工具更合适的时候
+- [模板的结构和约定](docs/CONVENTIONS.zh-CN.md)：文件夹的划分和构建的流程
+- [把游戏发给别人](docs/SHARING.zh-CN.md)：想提前告诉对方的事，以及对方的打开方法
+- [签名](docs/SIGNING.zh-CN.md)：让更多人能打开的方法和费用
+
+模板里的注释和构建时的提示目前只有日文，还请见谅。
 
 ## 支持的系统
 

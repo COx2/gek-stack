@@ -1,0 +1,37 @@
+<svg xml:lang="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" role="img" aria-label="打开安装包的方法。Windows 上打开 .msi，依次选择“更多信息”和“仍要运行”。Mac 上打开 .dmg 里的 .pkg，然后在“隐私与安全性”中点“仍要打开”" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+<style>
+svg{--d-bg:#fff;--d-ink:#15181b;--d-muted:#5c6166;--d-rule:#c4c7ca;--d-plain:#ebebe9;--d-mid:#cfd0ce;--d-go:#00add8;--d-ebi:#db5620;--d-kom:#1a47b8;--d-on:#15181b;--d-onk:#fff}
+@media(prefers-color-scheme:dark){svg{--d-bg:#121416;--d-ink:#f1f1ef;--d-muted:#a6a9ac;--d-rule:#45494d;--d-plain:#26292c;--d-mid:#3d4145;--d-go:#00add8;--d-ebi:#db5620;--d-kom:#3361d8;--d-on:#15181b;--d-onk:#fff}}
+</style>
+<rect width="800" height="330" fill="var(--d-bg)"/>
+<path d="M20 20H780" stroke="var(--d-ink)" stroke-width="3"/>
+<text x="20" y="58" font-size="20" font-weight="700" fill="var(--d-ink)">Windows</text>
+<text x="20" y="84" font-size="16" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-muted)">.msi</text>
+<rect x="134" y="36" width="208" height="104" fill="var(--d-plain)"/>
+<text x="146" y="74" font-size="22" font-weight="700" fill="var(--d-ink)">1</text>
+<text x="146" y="99.2" font-size="16" font-weight="700" fill="var(--d-ink)">打开文件</text>
+<text x="146" y="115" font-size="12" fill="var(--d-ink)">出现警告，先停一下</text>
+<rect x="353" y="36" width="208" height="104" fill="var(--d-plain)"/>
+<text x="365" y="74" font-size="22" font-weight="700" fill="var(--d-ink)">2</text>
+<text x="365" y="99.2" font-size="16" font-weight="700" fill="var(--d-ink)">“更多信息”</text>
+<text x="365" y="115" font-size="12" fill="var(--d-ink)">会出现隐藏的按钮</text>
+<rect x="572" y="36" width="208" height="104" fill="var(--d-plain)"/>
+<text x="584" y="74" font-size="22" font-weight="700" fill="var(--d-ink)">3</text>
+<text x="584" y="99.2" font-size="16" font-weight="700" fill="var(--d-ink)">“仍要运行”</text>
+<text x="584" y="115" font-size="12" fill="var(--d-ink)">接着按提示操作</text>
+<path d="M20 176H780" stroke="var(--d-ink)" stroke-width="3"/>
+<text x="20" y="214" font-size="20" font-weight="700" fill="var(--d-ink)">Mac</text>
+<text x="20" y="240" font-size="16" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-muted)">.dmg</text>
+<rect x="134" y="192" width="208" height="104" fill="var(--d-plain)"/>
+<text x="146" y="230" font-size="22" font-weight="700" fill="var(--d-ink)">1</text>
+<text x="146" y="255.2" font-size="16" font-weight="700" fill="var(--d-ink)">打开里面的 .pkg</text>
+<text x="146" y="271" font-size="12" fill="var(--d-ink)">出现警告，先关闭</text>
+<rect x="353" y="192" width="208" height="104" fill="var(--d-plain)"/>
+<text x="365" y="230" font-size="22" font-weight="700" fill="var(--d-ink)">2</text>
+<text x="365" y="255.2" font-size="16" font-weight="700" fill="var(--d-ink)">系统设置</text>
+<text x="365" y="271" font-size="12" fill="var(--d-ink)">“隐私与安全性”</text>
+<rect x="572" y="192" width="208" height="104" fill="var(--d-plain)"/>
+<text x="584" y="230" font-size="22" font-weight="700" fill="var(--d-ink)">3</text>
+<text x="584" y="255.2" font-size="16" font-weight="700" fill="var(--d-ink)">“仍要打开”</text>
+<text x="584" y="271" font-size="12" fill="var(--d-ink)">输入密码，按提示操作</text>
+</svg>

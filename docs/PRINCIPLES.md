@@ -1,5 +1,7 @@
 # 考え方
 
+日本語 | [English](PRINCIPLES.en.md) | [简体中文](PRINCIPLES.zh-CN.md)
+
 GEK Stack がかなえたいことは、1 つだけです。
 
 **作って、渡して、遊んでもらう。**
