@@ -12,25 +12,32 @@ const rate = 48000
 
 // Player plays the sound effects.
 type Player struct {
-	ctx             *audio.Context
+	ctx             *audio.Context // nil when there is no sound
 	flip, got, miss []byte
 }
 
-// New makes the sound effects.
+// New makes the sound effects. On a computer that can't play sound, the game goes on in silence.
 func New() *Player {
-	return &Player{
-		ctx:  audio.NewContext(rate),
+	p := &Player{
 		flip: tone(0.06, 0.20, 440, 660),
 		got:  tone(0.16, 0.30, 880, 1320),
 		miss: tone(0.45, 0.35, 330, 70),
 	}
+	if hasDevice() {
+		p.ctx = audio.NewContext(rate)
+	}
+	return p
 }
 
 func (p *Player) Flip() { p.play(p.flip) }
 func (p *Player) Got()  { p.play(p.got) }
 func (p *Player) Miss() { p.play(p.miss) }
 
-func (p *Player) play(pcm []byte) { p.ctx.NewPlayerFromBytes(pcm).Play() }
+func (p *Player) play(pcm []byte) {
+	if p.ctx != nil {
+		p.ctx.NewPlayerFromBytes(pcm).Play()
+	}
+}
 
 // tone makes a sound that slides from one pitch to another (in Hz) as it fades away.
 func tone(seconds, volume, from, to float64) []byte {
