@@ -1,0 +1,49 @@
+// Package sound は効果音をコードで作って鳴らします。音のファイルは使いません。
+package sound
+
+import (
+	"encoding/binary"
+	"math"
+
+	"github.com/hajimehoshi/ebiten/v2/audio"
+)
+
+const rate = 48000
+
+// Player は効果音を鳴らします。
+type Player struct {
+	ctx             *audio.Context
+	flip, got, miss []byte
+}
+
+// New は効果音を作ります。
+func New() *Player {
+	return &Player{
+		ctx:  audio.NewContext(rate),
+		flip: tone(0.06, 0.20, 440, 660),
+		got:  tone(0.16, 0.30, 880, 1320),
+		miss: tone(0.45, 0.35, 330, 70),
+	}
+}
+
+func (p *Player) Flip() { p.play(p.flip) }
+func (p *Player) Got()  { p.play(p.got) }
+func (p *Player) Miss() { p.play(p.miss) }
+
+func (p *Player) play(pcm []byte) { p.ctx.NewPlayerFromBytes(pcm).Play() }
+
+// tone は、高さが from から to (Hz) へ変わりながら消えていく音を作ります。
+func tone(seconds, volume, from, to float64) []byte {
+	n := int(seconds * rate)
+	pcm := make([]byte, 0, n*4)
+	phase := 0.0
+	for i := range n {
+		t := float64(i) / float64(n)
+		phase += 2 * math.Pi * (from + (to-from)*t) / rate
+		wave := math.Sin(phase) + 0.3*math.Sin(2*phase)
+		v := uint16(int16(wave * volume * (1 - t) * math.MaxInt16 / 1.3))
+		pcm = binary.LittleEndian.AppendUint16(pcm, v) // 左
+		pcm = binary.LittleEndian.AppendUint16(pcm, v) // 右
+	}
+	return pcm
+}

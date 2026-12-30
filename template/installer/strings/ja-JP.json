@@ -1,0 +1,12 @@
+{
+  "culture": "ja-JP",
+  "strings": {
+    "Description": "ボタン 1 つで遊ぶゲーム",
+    "Downgrade": "新しいバージョンの [ProductName] がすでにインストールされています。",
+    "Launch": "ゲームを今すぐ起動する",
+    "Conclusion": "pages/ja/conclusion.txt"
+  },
+  "ui": {
+    "FolderDescription": "変更する場合は「変更」を選んでください。"
+  }
+}

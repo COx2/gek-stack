@@ -1,0 +1,3 @@
+The game is installed.
+
+Open it from the Applications folder to play.

@@ -1,0 +1,9 @@
+{
+  "culture": "en-US",
+  "strings": {
+    "Description": "A one-button game",
+    "Downgrade": "A newer version of [ProductName] is already installed.",
+    "Launch": "Start the game now",
+    "Conclusion": "pages/en/conclusion.txt"
+  }
+}

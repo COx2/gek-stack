@@ -1,0 +1,3 @@
+# 改行は OS によらず LF にそろえる。.bat だけは Windows の形式にする
+* text=auto eol=lf
+*.bat text eol=crlf

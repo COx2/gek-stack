@@ -1,0 +1,86 @@
+# GEK Stack
+
+**作って、渡して、遊んでもらう。**
+
+[English](README.en.md)
+
+![GEK Stack。作って、渡して、遊んでもらう。Go で書き、Ebitengine で動かし、Kompou で Windows の .msi と Mac の .pkg、.dmg にする](docs/images/gek.svg)
+
+日曜日に書いた小さなゲームを、Windows の友だちにも、Mac の友だちにも遊んでもらう。GEK Stack は、そのための道具と作り方の組み合わせです。Go で書き、Ebitengine で動かし、Kompou でインストーラーにします。
+
+## 1. 作る
+
+[Go](https://go.dev/dl/) 1.27.5 以降を入れて、[template/](template/) フォルダを好きな名前でコピーします。
+
+```sh
+git clone https://github.com/COx2/gek-stack
+cp -R gek-stack/template my-game
+cd my-game
+go run .
+```
+
+Windows では、エクスプローラーで `template` をコピーしてもかまいません。
+
+ボタン 1 つで遊ぶ、小さなゲームが動きます。
+
+![テンプレートのゲーム。白い輪の上を走り、赤いトゲをよけて黄色い星を集める](docs/images/yourgame.png)
+
+絵も音もアイコンも、短いコードでできています。色を変える、トゲを増やす、まるごと別のゲームにする。好きなところから書き換えてください。
+
+## 2. 渡す
+
+[Kompou](https://cocotone.github.io/kompou/) 1.4.3 以降を入れて、`app.json` にゲームの名前と自分の名前を書きます。あとはコマンド 1 つです。
+
+```sh
+scripts/build.sh       # Mac
+scripts\build.bat      # Windows
+```
+
+`dist/` に、Windows 用と Mac 用のインストーラーがそろいます。どちらの OS で作っても、両方できます。
+
+```text
+dist/
+├── YourGame-0.1.0-windows-x64-ja.msi
+├── YourGame-0.1.0-windows-x64-en.msi
+├── YourGame-0.1.0-macos-universal.dmg
+├── YourGame-0.1.0-macos-universal.pkg
+└── Uninstall YourGame-0.1.0-macos-universal.pkg
+```
+
+## 3. 遊んでもらう
+
+Windows の人には `.msi` を、Mac の人には `.dmg` を送ります。
+
+個人が作ったインストーラーを開くと、たいてい「確認できない開発元」という内容の警告が出ます。何も知らずに見ると不安になる画面なので、先にひとこと伝えておきましょう。そのまま送れる案内文を [渡し方](docs/SHARING.md) に用意しました。
+
+## 3 つの道具と、2 つの原則
+
+| 道具 | 受け持つこと |
+| --- | --- |
+| [**G**o](https://go.dev/) | 書いて、両方の OS 用にビルドする |
+| [**E**bitengine](https://ebitengine.org/) | 描いて、鳴らして、動かす |
+| [**K**ompou](https://cocotone.github.io/kompou/) | インストーラーにして、届ける |
+
+- **Code-made assets**: 素材も、コードで作る。
+- **One-command build**: ビルドは、コマンド 1 つ。
+
+どれも決まりではなく、「こうすると楽だった」という提案です。合わないところは取り替えてください。
+
+- [考え方](docs/PRINCIPLES.md): なぜこの 3 つか。向かないのはどんなときか
+- [作り方の約束](docs/CONVENTIONS.md): フォルダの分け方、ビルドの流れ
+- [渡し方](docs/SHARING.md): 受け取った人の開き方、警告が出たとき
+
+## 対応する OS
+
+今は Windows と macOS です。次は Linux を予定しています。Web とスマートフォンは扱いません。
+
+## この場所について
+
+個人の趣味のプロジェクトです。返事が遅いことや、できないこともあります。GEK Stack で何か作ったら、Issue で教えてもらえるとうれしいです。
+
+Kompou は、私が事業として手がけているツールです。MIT ライセンスのオープンソースで、無料で使えます。GEK Stack は、それを自分の趣味で思いきり使って遊ぶために始めました。
+
+## ライセンス
+
+- [template/](template/) は [0BSD](template/LICENSE) です。コピーして作ったゲームに、GEK Stack の名前や著作権表示を残す必要はありません。`LICENSE` は消すか、自分のものに差し替えてください。
+- それ以外の文書と図は [MIT](LICENSE) です。

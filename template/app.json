@@ -1,0 +1,8 @@
+{
+  "name": "YourGame",
+  "exe": "YourGame",
+  "version": "0.1.0",
+  "maker": "Your Name",
+  "identifier": "com.example.yourgame",
+  "upgradeCode": ""
+}
