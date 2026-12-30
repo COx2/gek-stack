@@ -8,37 +8,116 @@
 
 周日写了一个小游戏，想让朋友也玩一玩，不管对方用的是 Windows 还是 Mac。GEK Stack 就是为此准备的一套工具和做法：用 Go 编写，用 Ebitengine 运行，用 Kompou 做成安装包。
 
-## 1. 做出来
+## Quick start
 
-安装 [Go](https://go.dev/dl/) 1.27.5 或更高版本，然后把 [template/](template/) 文件夹复制一份，起个喜欢的名字。
+先来体验一下，一直做到安装包生成为止。把下面的命令复制、粘贴就可以了。
+
+### Mac（已安装 Homebrew）
+
+如果你在用 [Homebrew](https://brew.sh/zh-cn/)，直接把这段粘贴到“终端”里。
 
 ```sh
+brew install go
+brew install --cask cocotone/tap/kompou
+
 git clone https://github.com/COx2/gek-stack
 cp -R gek-stack/template my-game
 cd my-game
+scripts/build.sh
+open dist
+```
+
+### Mac（没有 Homebrew）
+
+没有 Homebrew 也没关系。下面的命令会从官方来源直接安装 Kompou 和 Go。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/cocotone/kompou/main/install.sh | sh
+curl -fL -o /tmp/go.pkg "https://go.dev/dl/go1.27.5.darwin-$(uname -m | sed s/x86_64/amd64/).pkg"
+sudo installer -pkg /tmp/go.pkg -target /
+```
+
+最后要求输入密码时，请输入登录 Mac 的密码。输入时屏幕上不会显示任何字符，这是正常的。
+
+完成后，**请重新打开一个“终端”窗口**，再粘贴下面这段。
+
+```sh
+curl -fsSL https://github.com/COx2/gek-stack/archive/refs/heads/main.tar.gz | tar xz
+cp -R gek-stack-main/template my-game
+cd my-game
+scripts/build.sh
+open dist
+```
+
+### Windows
+
+打开 PowerShell，先把工具准备好。
+
+```powershell
+winget install -e --source winget --id GoLang.Go
+winget install -e --source winget --id Git.Git
+irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex
+```
+
+完成后，**请重新打开一个 PowerShell 窗口**，再粘贴下面这段。
+
+```powershell
+git clone https://github.com/COx2/gek-stack
+Copy-Item -Recurse gek-stack\template my-game
+cd my-game
+scripts\build.bat
+explorer dist
+```
+
+### 完成了
+
+打开的文件夹里，已经有 Windows 和 Mac 两边的安装包。无论你用的是哪个系统，一台电脑就能全部做出来。
+
+```text
+dist/
+├── YourGame-0.1.0-windows-x64-ja.msi
+├── YourGame-0.1.0-windows-x64-en.msi
+├── YourGame-0.1.0-macos-universal.dmg
+├── YourGame-0.1.0-macos-universal.pkg
+└── Uninstall YourGame-0.1.0-macos-universal.pkg
+```
+
+里面是一个只用一个按键的小游戏。打开适合你电脑的那个，玩玩看吧。
+
+![模板游戏：沿着白色圆环奔跑，躲开红色尖刺，收集黄色星星](docs/images/yourgame.png)
+
+- 第一次构建需要下载程序库，会稍微久一点。
+- 不需要另外安装 Ebitengine，Go 会自动准备好。
+- 如果安装不顺利，或者不使用 winget，请从各自的页面安装 [Go](https://go.dev/dl/) 1.27.5 或更高版本、[Kompou](https://cocotone.github.io/kompou/) 1.4.3 或更高版本，以及 [Git](https://git-scm.com/)。
+
+接下来，把它慢慢改成你自己的游戏就好。
+
+## 1. 做出来
+
+在 `my-game` 文件夹里运行下面的命令，不用制作安装包，就能马上启动游戏。
+
+```sh
 go run .
 ```
 
-在 Windows 上，也可以用文件资源管理器复制 `template`。
+如果 Mac 提示找不到 developer tools，请改用下面的命令。不安装 Apple 的开发工具也能运行。
 
-一个只用一个按键的小游戏就会运行起来。
-
-![模板游戏：沿着白色圆环奔跑，躲开红色尖刺，收集黄色星星](docs/images/yourgame.png)
+```sh
+CGO_ENABLED=0 go run .
+```
 
 画面、声音和图标都是用简短的代码做出来的。换个颜色，多加几根尖刺，或者整个改成另一个游戏，从喜欢的地方开始改就好。
 
 ## 2. 发出去
 
-安装 [Kompou](https://cocotone.github.io/kompou/) 1.4.3 或更高版本，在 `app.json` 里写上游戏的名字和你的名字。剩下的只要一条命令。
+打开 `app.json`，写上游戏的名字（`name`）、你的名字（`maker`），以及只有你使用的 ID（`identifier`，例如 `io.github.<用户名>.<游戏名>`）。然后再构建一次。
 
 ```sh
 scripts/build.sh       # Mac
 scripts\build.bat      # Windows
 ```
 
-`dist/` 里会出现 Windows 用的 `.msi`（英文版和日文版），以及 Mac 用的 `.dmg` 和 `.pkg`。无论在哪个系统上构建，两边的安装包都能做出来。
-
-模板目前没有中文版的 `.msi`，中文名字也无法写入现有的 `.msi`。`app.json` 里的 `name` 和 `maker` 请先使用英文字母和数字。
+模板目前没有中文版的 `.msi`，中文名字也无法写入现有的 `.msi`。`name` 和 `maker` 请先使用英文字母和数字。
 
 ## 3. 请人来玩
 

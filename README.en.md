@@ -8,37 +8,114 @@
 
 You wrote a small game on Sunday, and you want your friends to play it, whether they use Windows or a Mac. GEK Stack is a set of tools and habits for that: write it in Go, run it with Ebitengine, and turn it into installers with Kompou.
 
-## 1. Make it
+## Quick start
 
-Install [Go](https://go.dev/dl/) 1.27.5 or later, and copy the [template/](template/) folder under a name you like.
+Let's go all the way to the installers first. Copy the commands, paste them, and that's it.
+
+### Mac, with Homebrew
+
+If you use [Homebrew](https://brew.sh/), paste this into Terminal.
 
 ```sh
+brew install go
+brew install --cask cocotone/tap/kompou
+
 git clone https://github.com/COx2/gek-stack
 cp -R gek-stack/template my-game
 cd my-game
+scripts/build.sh
+open dist
+```
+
+### Mac, without Homebrew
+
+No Homebrew? No problem. This gets Kompou and Go straight from their official sources.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/cocotone/kompou/main/install.sh | sh
+curl -fL -o /tmp/go.pkg "https://go.dev/dl/go1.27.5.darwin-$(uname -m | sed s/x86_64/amd64/).pkg"
+sudo installer -pkg /tmp/go.pkg -target /
+```
+
+When it asks for a password, type the one you log in to your Mac with. Nothing appears as you type, but it is being entered.
+
+Then **open a new Terminal window** and paste the rest.
+
+```sh
+curl -fsSL https://github.com/COx2/gek-stack/archive/refs/heads/main.tar.gz | tar xz
+cp -R gek-stack-main/template my-game
+cd my-game
+scripts/build.sh
+open dist
+```
+
+### Windows
+
+Open PowerShell and get the tools first.
+
+```powershell
+winget install -e --source winget --id GoLang.Go
+winget install -e --source winget --id Git.Git
+irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex
+```
+
+Then **open a new PowerShell window** and paste the rest.
+
+```powershell
+git clone https://github.com/COx2/gek-stack
+Copy-Item -Recurse gek-stack\template my-game
+cd my-game
+scripts\build.bat
+explorer dist
+```
+
+### There they are
+
+The folder that opens has the installers for both Windows and the Mac. One computer is enough to build them all, whichever system it runs.
+
+```text
+dist/
+├── YourGame-0.1.0-windows-x64-ja.msi
+├── YourGame-0.1.0-windows-x64-en.msi
+├── YourGame-0.1.0-macos-universal.dmg
+├── YourGame-0.1.0-macos-universal.pkg
+└── Uninstall YourGame-0.1.0-macos-universal.pkg
+```
+
+Inside is a small one-button game. Open the one for your computer and give it a try.
+
+![The template game: run around a white ring, avoid the red spikes and collect the yellow stars](docs/images/yourgame.png)
+
+- The first build takes a little longer, because it downloads the libraries.
+- You don't need to install Ebitengine. Go fetches it for you.
+- If something doesn't install, or you don't use winget, get [Go](https://go.dev/dl/) 1.27.5 or later, [Kompou](https://cocotone.github.io/kompou/) 1.4.3 or later and [Git](https://git-scm.com/) from their own pages.
+
+From here on, you turn it into a game of your own.
+
+## 1. Make it
+
+In the `my-game` folder, this starts the game right away, without making installers.
+
+```sh
 go run .
 ```
 
-On Windows, you can copy `template` in File Explorer instead.
+If your Mac says that no developer tools were found, run it like this. It works without Apple's developer tools.
 
-A small one-button game starts.
-
-![The template game: run around a white ring, avoid the red spikes and collect the yellow stars](docs/images/yourgame.png)
+```sh
+CGO_ENABLED=0 go run .
+```
 
 The graphics, the sounds and the icon are all short pieces of code. Change a color, add more spikes, or replace the whole game. Start wherever you like.
 
 ## 2. Share it
 
-Install [Kompou](https://cocotone.github.io/kompou/) 1.4.3 or later, and write the name of your game and your own name in `app.json`. The rest is one command.
+Open `app.json` and write the name of your game (`name`), your own name (`maker`) and an ID that only you use (`identifier`, such as `io.github.<your user name>.<your game>`). Use plain Latin letters in `name` and `maker` if you want the English `.msi`. Then build again.
 
 ```sh
 scripts/build.sh       # Mac
 scripts\build.bat      # Windows
 ```
-
-The installers for Windows (`.msi`, in English and Japanese) and for the Mac (`.dmg` and `.pkg`) appear in `dist/`. You can build all of them on either system.
-
-The name of the game and your own name need plain Latin letters for the English `.msi`.
 
 ## 3. Get it played
 

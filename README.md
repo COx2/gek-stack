@@ -8,37 +8,72 @@
 
 日曜日に書いた小さなゲームを、Windows の友だちにも、Mac の友だちにも遊んでもらう。そんな楽しみを、だれでも気軽に味わえたらいいなと思って、道具と作り方をひとまとめにしました。それが GEK Stack です。
 
-Go で書いて、Ebitengine で動かして、Kompou でインストーラーにします。はじめての方も、ここから順番に進めていけば大丈夫です。
+Go で書いて、Ebitengine で動かして、Kompou でインストーラーにします。
 
-## 1. 作る
+## Quick start
 
-[Go](https://go.dev/dl/) 1.27.5 以降を入れて、[template/](template/) フォルダを好きな名前でコピーしてみましょう。
+まずは、インストーラーができるところまで体験してみましょう。下のコマンドをコピーして、貼り付けるだけで大丈夫です。
+
+### Mac（Homebrew があるとき）
+
+[Homebrew](https://brew.sh/ja/) をお使いなら、ターミナルにこのまま貼り付けてください。
 
 ```sh
+brew install go
+brew install --cask cocotone/tap/kompou
+
 git clone https://github.com/COx2/gek-stack
 cp -R gek-stack/template my-game
 cd my-game
-go run .
+scripts/build.sh
+open dist
 ```
 
-Windows では、エクスプローラーで `template` をコピーしても大丈夫です。
+### Mac（Homebrew がないとき）
 
-ボタン 1 つで遊ぶ、小さなゲームが動きだします。まずは少し遊んでみてください。
-
-![テンプレートのゲーム。白い輪の上を走り、赤いトゲをよけて黄色い星を集める](docs/images/yourgame.png)
-
-絵も音もアイコンも、短いコードでできています。色を変えてみる、トゲを増やしてみる、まるごと別のゲームにしてしまう。どこから触ってもかまいませんので、気になったところから自由に書き換えてみてください。
-
-## 2. 渡す
-
-[Kompou](https://cocotone.github.io/kompou/) 1.4.3 以降を入れて、`app.json` にゲームの名前と自分の名前を書いてみましょう。あとはコマンドを 1 つ実行するだけです。
+Homebrew がなくても大丈夫です。Kompou と Go を、それぞれの公式の配布元から直接入れます。
 
 ```sh
-scripts/build.sh       # Mac
-scripts\build.bat      # Windows
+curl -fsSL https://raw.githubusercontent.com/cocotone/kompou/main/install.sh | sh
+curl -fL -o /tmp/go.pkg "https://go.dev/dl/go1.27.5.darwin-$(uname -m | sed s/x86_64/amd64/).pkg"
+sudo installer -pkg /tmp/go.pkg -target /
 ```
 
-`dist/` に、Windows 用と Mac 用のインストーラーがそろいます。Windows でも Mac でも、お持ちのパソコン 1 台あれば両方作れます。
+最後にパスワードを聞かれたら、Mac にログインするときのパスワードを入れてください。入力した文字は画面に出ませんが、ちゃんと届いています。
+
+終わったら、**ターミナルを開き直してから**、続きを貼り付けてください。
+
+```sh
+curl -fsSL https://github.com/COx2/gek-stack/archive/refs/heads/main.tar.gz | tar xz
+cp -R gek-stack-main/template my-game
+cd my-game
+scripts/build.sh
+open dist
+```
+
+### Windows
+
+PowerShell を開いて、まずは道具をそろえます。
+
+```powershell
+winget install -e --source winget --id GoLang.Go
+winget install -e --source winget --id Git.Git
+irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex
+```
+
+終わったら、**PowerShell を開き直してから**、続きを貼り付けてください。
+
+```powershell
+git clone https://github.com/COx2/gek-stack
+Copy-Item -Recurse gek-stack\template my-game
+cd my-game
+scripts\build.bat
+explorer dist
+```
+
+### できあがり
+
+開いたフォルダに、Windows 用と Mac 用のインストーラーが並んでいます。Windows でも Mac でも、お持ちのパソコン 1 台で両方作れます。
 
 ```text
 dist/
@@ -47,6 +82,43 @@ dist/
 ├── YourGame-0.1.0-macos-universal.dmg
 ├── YourGame-0.1.0-macos-universal.pkg
 └── Uninstall YourGame-0.1.0-macos-universal.pkg
+```
+
+中に入っているのは、ボタン 1 つで遊ぶ小さなゲームです。自分のパソコンに合うものを開いて、遊んでみてください。
+
+![テンプレートのゲーム。白い輪の上を走り、赤いトゲをよけて黄色い星を集める](docs/images/yourgame.png)
+
+- はじめてのビルドでは、ライブラリをダウンロードするので少し時間がかかります。
+- Ebitengine を入れる作業は要りません。Go が自動で用意してくれます。
+- うまく入らないときや、winget を使わないときは、[Go](https://go.dev/dl/) 1.27.5 以降、[Kompou](https://cocotone.github.io/kompou/) 1.4.3 以降、[Git](https://git-scm.com/) を、それぞれのページから入れてください。
+
+ここまでできたら、あとは中身を自分のゲームに変えていくだけです。
+
+## 1. 作る
+
+`my-game` フォルダでこのコマンドを実行すると、インストーラーを作らずに、すぐゲームを動かせます。
+
+```sh
+go run .
+```
+
+Mac で「developer tools」が見つからないという内容のメッセージが出たら、次のように実行してみてください。Apple の開発ツールを入れなくても動きます。
+
+```sh
+CGO_ENABLED=0 go run .
+```
+
+絵も音もアイコンも、短いコードでできています。色を変えてみる、トゲを増やしてみる、まるごと別のゲームにしてしまう。どこから触ってもかまいませんので、気になったところから自由に書き換えてみてください。
+
+## 2. 渡す
+
+`app.json` を開いて、ゲームの名前（`name`）、自分の名前（`maker`）、自分だけの ID（`identifier`）を書いてみましょう。それぞれの書き方は [作り方の約束](docs/CONVENTIONS.md#appjson) で紹介しています。
+
+書けたら、もう一度ビルドするだけです。
+
+```sh
+scripts/build.sh       # Mac
+scripts\build.bat      # Windows
 ```
 
 ## 3. 遊んでもらう
