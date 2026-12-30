@@ -49,7 +49,7 @@ func main() {
 
 func build(windows, macos bool) error {
 	if _, err := exec.LookPath("kompou"); err != nil {
-		return errors.New("kompou が見つかりません。https://cocotone.github.io/kompou/ の手順で入れてください")
+		return errors.New("kompou が見つかりません。https://cocotone.github.io/kompou/ の手順で入れてから、もう一度試してください")
 	}
 	// 署名の道具は OS ごとに違うので、設定も分ける
 	signWindows, signMac := os.Getenv("SIGNING_WINDOWS"), os.Getenv("SIGNING_MACOS")
@@ -108,7 +108,7 @@ func build(windows, macos bool) error {
 		if latin(app.Name + app.Maker) {
 			pack(signWindows, "-windows-x64-en.msi", "--target", "msi", "--culture", "en-US")
 		} else {
-			fmt.Println("名前に日本語などが入っているので、英語版の .msi は省きます (英語版の文字コードでは表せません)")
+			fmt.Println("名前に日本語などが入っているので、英語版の .msi は作らずに進めます (英語版の文字コードでは表せないためです)")
 		}
 		pack(signWindows, "-windows-x64-ja.msi", "--target", "msi", "--culture", "ja-JP")
 	}
@@ -119,7 +119,7 @@ func build(windows, macos bool) error {
 	if err := parallel(steps...); err != nil {
 		return err
 	}
-	fmt.Println("できました。dist/ を見てください")
+	fmt.Println("できました！ dist/ をのぞいてみてください")
 	return nil
 }
 
@@ -187,7 +187,7 @@ func macApp(app App) error {
 		return err
 	}
 	if _, err := exec.LookPath("codesign"); err != nil {
-		fmt.Println("codesign がないので、.app 全体の署名は省きます")
+		fmt.Println("codesign がないので、.app 全体の署名は省いて進めます")
 		return nil
 	}
 	if err := run(nil, "codesign", "--force", "--sign", "-", bundle); err != nil {

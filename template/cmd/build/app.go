@@ -36,13 +36,13 @@ func loadApp(file string) (app App, err error) {
 	}
 	switch {
 	case app.Name == "" || strings.ContainsAny(app.Name, `\/:*?"<>|`):
-		err = errors.New(`name が空か、ファイル名に使えない文字 \ / : * ? " < > | が入っています`)
+		err = errors.New(`name が空か、ファイル名に使えない文字 \ / : * ? " < > | が入っているようです。確かめてみてください`)
 	case !fileName.MatchString(app.Exe):
 		err = errors.New("exe は半角の英数字、-、_ で書いてください")
 	case !version.MatchString(app.Version):
 		err = errors.New("version は 1.2.3 の形で書いてください")
 	case app.Maker == "":
-		err = errors.New("maker が空です")
+		err = errors.New("maker が空のようです。作者名を書いてください")
 	case !bundleID.MatchString(app.Identifier):
 		err = errors.New("identifier は com.example.yourgame のような形で書いてください")
 	}
@@ -58,10 +58,10 @@ func loadApp(file string) (app App, err error) {
 		if err := os.WriteFile(file, b, 0o644); err != nil {
 			return app, err
 		}
-		fmt.Printf("%s に upgradeCode を書き込みました。このゲームの目印なので、コミットして、もう変えないでください\n", file)
+		fmt.Printf("%s に upgradeCode を書き込みました。このゲームの大切な目印です。コミットして、これからは変えないようにしてください\n", file)
 	}
 	if strings.HasPrefix(app.Identifier, "com.example.") {
-		fmt.Printf("お知らせ: 配る前に、%s の identifier を自分のものに変えてください (今は %s)\n", file, app.Identifier)
+		fmt.Printf("お知らせ: 配る前に、%s の identifier を自分のものに変えておいてください (今は %s です)\n", file, app.Identifier)
 	}
 	return app, nil
 }

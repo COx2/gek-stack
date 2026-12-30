@@ -1,6 +1,6 @@
 # YourGame
 
-輪の上を走り、トゲをよけて星を集めるゲームです。スペースキー、クリック、ゲームパッドのボタンのどれかで、内側と外側を切り替えます。
+輪の上を走って、トゲをよけながら星を集めるゲームです。スペースキー、クリック、ゲームパッドのボタンの、どれを押しても内側と外側が切り替わります。お好きなものでどうぞ。
 
 ## 動かす
 
@@ -11,15 +11,15 @@ go test ./...
 
 ## 配布物を作る
 
-Go と [Kompou](https://cocotone.github.io/kompou/) を使います。名前とバージョンは `app.json` に書きます。
+Go と [Kompou](https://cocotone.github.io/kompou/) を使います。先に入れておいてください。名前とバージョンは `app.json` に書いてあります。
 
 ```sh
 scripts/build.sh       # Mac
 scripts\build.bat      # Windows
 ```
 
-`dist/` に、Windows 用の `.msi` と、Mac 用の `.pkg`、`.dmg` ができます。
+`dist/` に、Windows 用の `.msi` と、Mac 用の `.pkg`、`.dmg` ができあがります。だれかに渡して、遊んでもらってください。
 
 ---
 
-[GEK Stack](https://github.com/COx2/gek-stack) のテンプレートから作りました。テンプレートは 0BSD なので、この行と `LICENSE` は、消しても書き換えてもかまいません。
+[GEK Stack](https://github.com/COx2/gek-stack) のテンプレートから作りました。テンプレートは 0BSD なので、この行も `LICENSE` も、気兼ねなく消したり書き換えたりしてください。
