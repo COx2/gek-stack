@@ -1,4 +1,4 @@
-// Package game は画面、入力、記録の保存を受け持ちます。ルールは internal/rules にあります。
+// Package game takes care of the screen, the input and saving the best score. The rules are in internal/rules.
 package game
 
 import (
@@ -22,14 +22,14 @@ import (
 	"yourgame/internal/sound"
 )
 
-// Width と Height は、画面の論理的な大きさです。ウィンドウの大きさには自動で合います。
+// Width and Height are the size the game is drawn at. It's scaled to fit the window.
 const (
 	Width  = 960
 	Height = 640
 
 	centerX, centerY = Width / 2, Height / 2
 	radius           = 200
-	lane             = 24 // 輪の線から、走る場所までの距離
+	lane             = 24 // distance from the ring to where you run
 )
 
 var (
@@ -48,22 +48,22 @@ const (
 	over
 )
 
-// Game は ebiten.Game の実装です。
+// Game implements ebiten.Game.
 type Game struct {
-	dir   string // 記録を書くフォルダ。空なら保存しない
+	dir   string // where the best score is saved. If it's empty, nothing is saved
 	scene scene
-	wait  int // 終わった直後の押しまちがいを防ぐ
+	wait  int // ignores a press right after the end of a run
 	best  int
 	world *rules.World
 	sound *sound.Player
 	font  *text.GoTextFaceSource
 }
 
-// New は dir に記録を保存するゲームを作ります。
+// New makes a game that saves the best score in dir.
 func New(dir string) *Game {
 	font, err := text.NewGoTextFaceSource(bytes.NewReader(gobold.TTF))
 	if err != nil {
-		panic(err) // 埋め込みのフォントなので、起きない
+		panic(err) // the font is built in, so this doesn't happen
 	}
 	g := &Game{dir: dir, world: rules.New(rand.Uint64()), sound: sound.New(), font: font}
 	if b, err := os.ReadFile(g.save()); err == nil {
@@ -74,10 +74,10 @@ func New(dir string) *Game {
 
 func (g *Game) save() string { return filepath.Join(g.dir, "best.txt") }
 
-// Layout は画面の大きさを返します。
+// Layout returns the size of the screen.
 func (g *Game) Layout(int, int) (int, int) { return Width, Height }
 
-// Update は 1 秒に 60 回呼ばれます。
+// Update is called 60 times a second.
 func (g *Game) Update() error {
 	pressed := button()
 	if g.scene != playing {
@@ -99,7 +99,7 @@ func (g *Game) Update() error {
 		g.scene, g.wait = over, 30
 		if g.world.Score > g.best {
 			g.best = g.world.Score
-			// 記録を書けなくても、ゲームは続ける
+			// The game goes on even if the score can't be saved
 			if g.dir != "" && os.MkdirAll(g.dir, 0o755) == nil {
 				_ = os.WriteFile(g.save(), []byte(strconv.Itoa(g.best)+"\n"), 0o644)
 			}
@@ -108,7 +108,7 @@ func (g *Game) Update() error {
 	return nil
 }
 
-// button は、スペースキー、クリック、ゲームパッドのボタンのどれかが押されたかを返します。
+// button reports whether the space key, the mouse button or the gamepad button was just pressed.
 func button() bool {
 	if inpututil.IsKeyJustPressed(ebiten.KeySpace) || inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
 		return true
@@ -121,13 +121,13 @@ func button() bool {
 	return false
 }
 
-// Draw は画面を描きます。
+// Draw draws the screen.
 func (g *Game) Draw(screen *ebiten.Image) {
 	screen.Fill(back)
 	vector.StrokeCircle(screen, centerX, centerY, radius, 6, ink, true)
 	w := g.world
 	for _, it := range w.Items {
-		// 遠くのものは小さく描き、近づくと元の大きさになる
+		// Things far ahead are small, and grow to full size as they come closer
 		size := float32(math.Min(1, (rules.View-(it.At-w.At))*2))
 		x, y := place(it.At, it.Inside)
 		if it.Spike {
@@ -155,7 +155,7 @@ func (g *Game) Draw(screen *ebiten.Image) {
 	}
 }
 
-// place は、走った距離を画面の位置に直します。
+// place turns a distance along the ring into a position on the screen.
 func place(at float64, inside bool) (x, y float32) {
 	r := float64(radius + lane)
 	if inside {
@@ -165,7 +165,7 @@ func place(at float64, inside bool) (x, y float32) {
 	return float32(centerX + r*cos), float32(centerY + r*sin)
 }
 
-// spike は、輪から生えた三角のトゲを描きます。
+// spike draws a triangle that grows out of the ring.
 func spike(screen *ebiten.Image, it rules.Item, size float32) {
 	sin, cos := math.Sincos(it.At - math.Pi/2)
 	out := float64(38 * size)

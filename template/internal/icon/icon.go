@@ -1,4 +1,4 @@
-// Package icon はアイコンをコードで描きます。ゲームのウィンドウと、配布物のアイコンの両方で使います。
+// Package icon draws the icon in code. Both the window of the game and the installed app use it.
 package icon
 
 import (
@@ -13,10 +13,10 @@ var (
 	ball = color.NRGBA{0xff, 0xc8, 0x3d, 0xff}
 )
 
-// Draw は size×size のアイコンを描きます。絵を変えたいときは、ここを書き換えます。
+// Draw draws the icon at size×size. To change the picture, edit at below.
 func Draw(size int) *image.NRGBA {
 	img := image.NewNRGBA(image.Rect(0, 0, size, size))
-	const sub = 4 // 1 ドットを 4×4 に分けて数え、ふちをなめらかにする
+	const sub = 4 // look at 4×4 points in each pixel for smooth edges
 	for y := range size {
 		for x := range size {
 			var r, g, b, n int
@@ -35,14 +35,14 @@ func Draw(size int) *image.NRGBA {
 	return img
 }
 
-// at は 1 点の色を返します。u と v は左上が -1、右下が 1 です。
+// at returns the color of one point. u and v go from -1 (top left) to 1 (bottom right).
 func at(u, v float64) color.NRGBA {
 	switch {
 	case math.Hypot(u-0.41, v+0.41) < 0.24:
 		return ball
 	case math.Abs(math.Hypot(u, v)-0.52) < 0.07:
 		return ring
-	case math.Pow(math.Abs(u/0.92), 5)+math.Pow(math.Abs(v/0.92), 5) < 1: // 角の丸い四角
+	case math.Pow(math.Abs(u/0.92), 5)+math.Pow(math.Abs(v/0.92), 5) < 1: // a square with round corners
 		return back
 	}
 	return color.NRGBA{}

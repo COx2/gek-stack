@@ -150,5 +150,3 @@ I hope this helps you find the right place.
 | Rename the module | `go.mod`, and the imports that start with `yourgame/` |
 
 The module name `yourgame` is never shown to players. If it doesn't bother you, it's fine to leave it.
-
-The comments in the template and the messages of the build are only in Japanese for now. Sorry about that!

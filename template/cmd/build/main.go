@@ -1,16 +1,16 @@
-// build は Windows / macOS 用のゲーム本体とインストーラーを作ります。Windows と macOS のどちらでも動きます。
+// build makes the game and its installers for Windows and macOS. It runs on both of them.
 //
 //	scripts/build.sh  [windows|macos|all]    macOS
 //	scripts\build.bat [windows|macos|all]    Windows
 //
-// 必要なもの: Go と kompou。名前やバージョンは app.json に書きます。
+// It needs Go and kompou. The name and the version are in app.json.
 //
-// 環境変数:
+// Environment variables:
 //
-//	SIGNING_MACOS=signing/macos.json        .pkg と .dmg の署名設定 (kompou の --signing)
-//	SIGNING_WINDOWS=signing/windows.json    .msi の署名設定
+//	SIGNING_MACOS=signing/macos.json        signing settings for the .pkg and the .dmg (kompou --signing)
+//	SIGNING_WINDOWS=signing/windows.json    signing settings for the .msi files
 //
-// 省略した OS の分は署名なしで作ります (macOS で作った .app だけ ad-hoc 署名)。
+// Without them, the installers aren't signed (only an .app built on macOS gets an ad hoc signature).
 package main
 
 import (
@@ -40,7 +40,7 @@ func main() {
 		what = os.Args[1]
 	}
 	if len(os.Args) > 2 || what != "all" && what != "windows" && what != "macos" {
-		log.Fatal("使い方: build [windows|macos|all]")
+		log.Fatal("usage: build [windows|macos|all]")
 	}
 	if err := build(what != "macos", what != "windows"); err != nil {
 		log.Fatal(err)
@@ -49,14 +49,14 @@ func main() {
 
 func build(windows, macos bool) error {
 	if _, err := exec.LookPath("kompou"); err != nil {
-		return errors.New("kompou が見つかりません。https://cocotone.github.io/kompou/ の手順で入れてから、もう一度試してください")
+		return errors.New("can't find kompou. Please install it from https://cocotone.github.io/kompou/ and try again")
 	}
-	// 署名の道具は OS ごとに違うので、設定も分ける
+	// Each system has its own signing tools, so the settings are separate, too
 	signWindows, signMac := os.Getenv("SIGNING_WINDOWS"), os.Getenv("SIGNING_MACOS")
 	for _, s := range []string{signWindows, signMac} {
 		if s != "" {
 			if _, err := os.Stat(s); err != nil {
-				return fmt.Errorf("署名の設定ファイルを読めません: %w", err)
+				return fmt.Errorf("can't read the signing settings: %w", err)
 			}
 		}
 	}
@@ -91,7 +91,7 @@ func build(windows, macos bool) error {
 		}
 	}
 
-	fmt.Println("== インストーラー")
+	fmt.Println("== Installers")
 	if err := os.MkdirAll("dist", 0o755); err != nil {
 		return err
 	}
@@ -104,11 +104,11 @@ func build(windows, macos bool) error {
 		}
 		steps = append(steps, func() error { return run(nil, "kompou", args...) })
 	}
-	if windows { // .msi は 1 言語につき 1 ファイル
+	if windows { // one .msi for each language
 		if latin(app.Name + app.Maker) {
 			pack(signWindows, "-windows-x64-en.msi", "--target", "msi", "--culture", "en-US")
 		} else {
-			fmt.Println("名前に日本語などが入っているので、英語版の .msi は作らずに進めます (英語版の文字コードでは表せないためです)")
+			fmt.Println("Going on without the English .msi: its character set can't hold the non-Latin letters in name or maker.")
 		}
 		pack(signWindows, "-windows-x64-ja.msi", "--target", "msi", "--culture", "ja-JP")
 	}
@@ -119,25 +119,25 @@ func build(windows, macos bool) error {
 	if err := parallel(steps...); err != nil {
 		return err
 	}
-	fmt.Println("できました！ dist/ をのぞいてみてください")
+	fmt.Println("All done! Have a look in dist/")
 	return nil
 }
 
-// latin は、英語版の .msi の文字コードで確実に表せる文字だけかを返します。
+// latin reports whether the character set of the English .msi is sure to hold every letter.
 func latin(s string) bool {
 	return !strings.ContainsFunc(s, func(r rune) bool { return r > '~' })
 }
 
 func target(goos, arch, file string) string { return "build/" + goos + "-" + arch + "/" + file }
 
-// compile は go build の出力を build/<GOOS>-<GOARCH>/ に置きます。
+// compile puts the output of go build into build/<GOOS>-<GOARCH>/.
 func compile(goos, arch, file, ldflags string) error {
 	return run([]string{"CGO_ENABLED=0", "GOOS=" + goos, "GOARCH=" + arch},
 		"go", "build", "-trimpath", "-ldflags", "-s -w"+ldflags, "-o", target(goos, arch, file), ".")
 }
 
 func windowsExe(app App) error {
-	// アイコンやバージョン情報の .syso は、go build が読むプロジェクト直下に出す
+	// The .syso with the icon and the version goes next to main.go, where go build finds it
 	err := run(nil, "go", "run", goWinres, "simply", "--arch", "amd64", "--icon", iconICO, "--manifest", "gui",
 		"--product-version", app.Version, "--file-version", app.Version, "--product-name", app.Name,
 		"--file-description", app.Name, "--original-filename", app.Exe+".exe", "--out", "rsrc")
@@ -150,7 +150,7 @@ func windowsExe(app App) error {
 	return copyFile(staging+"windows/"+app.Exe+".exe", target("windows", "amd64", app.Exe+".exe"), 0o755)
 }
 
-// macApp は 2 つのバイナリを 1 つにまとめ、.app に組み立てます。
+// macApp joins the two binaries into one and builds the .app.
 func macApp(app App) error {
 	if err := os.RemoveAll(staging + "macos"); err != nil {
 		return err
@@ -187,7 +187,7 @@ func macApp(app App) error {
 		return err
 	}
 	if _, err := exec.LookPath("codesign"); err != nil {
-		fmt.Println("codesign がないので、.app 全体の署名は省いて進めます")
+		fmt.Println("There's no codesign here, so going on without signing the .app as a whole.")
 		return nil
 	}
 	if err := run(nil, "codesign", "--force", "--sign", "-", bundle); err != nil {
@@ -196,7 +196,7 @@ func macApp(app App) error {
 	return run(nil, "codesign", "--verify", "--strict", bundle)
 }
 
-// parallel は並列に走らせ、すべて終わるのを待ってからエラーを返します。
+// parallel runs the steps at the same time, waits for all of them, and then returns the errors.
 func parallel(steps ...func() error) error {
 	errs := make([]error, len(steps))
 	var wg sync.WaitGroup
@@ -209,7 +209,7 @@ func parallel(steps ...func() error) error {
 
 var printing sync.Mutex
 
-// run はコマンドを実行します。並列でも混ざらないよう、出力は終わってからまとめて表示します。
+// run runs a command. It shows the output at the end, so that parallel commands don't mix theirs.
 func run(env []string, command string, args ...string) error {
 	c := exec.Command(command, args...)
 	c.Env = append(os.Environ(), env...)

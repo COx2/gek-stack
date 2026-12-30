@@ -1,4 +1,4 @@
-// Package sound は効果音をコードで作って鳴らします。音のファイルは使いません。
+// Package sound makes the sound effects in code and plays them. There are no sound files.
 package sound
 
 import (
@@ -10,13 +10,13 @@ import (
 
 const rate = 48000
 
-// Player は効果音を鳴らします。
+// Player plays the sound effects.
 type Player struct {
 	ctx             *audio.Context
 	flip, got, miss []byte
 }
 
-// New は効果音を作ります。
+// New makes the sound effects.
 func New() *Player {
 	return &Player{
 		ctx:  audio.NewContext(rate),
@@ -32,7 +32,7 @@ func (p *Player) Miss() { p.play(p.miss) }
 
 func (p *Player) play(pcm []byte) { p.ctx.NewPlayerFromBytes(pcm).Play() }
 
-// tone は、高さが from から to (Hz) へ変わりながら消えていく音を作ります。
+// tone makes a sound that slides from one pitch to another (in Hz) as it fades away.
 func tone(seconds, volume, from, to float64) []byte {
 	n := int(seconds * rate)
 	pcm := make([]byte, 0, n*4)
@@ -42,8 +42,8 @@ func tone(seconds, volume, from, to float64) []byte {
 		phase += 2 * math.Pi * (from + (to-from)*t) / rate
 		wave := math.Sin(phase) + 0.3*math.Sin(2*phase)
 		v := uint16(int16(wave * volume * (1 - t) * math.MaxInt16 / 1.3))
-		pcm = binary.LittleEndian.AppendUint16(pcm, v) // 左
-		pcm = binary.LittleEndian.AppendUint16(pcm, v) // 右
+		pcm = binary.LittleEndian.AppendUint16(pcm, v) // left
+		pcm = binary.LittleEndian.AppendUint16(pcm, v) // right
 	}
 	return pcm
 }

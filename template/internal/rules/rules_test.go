@@ -4,7 +4,7 @@ import "testing"
 
 const dt = 1.0 / 60
 
-// トゲの反対側を選び続ければ、いつまでも走れて、星も取れる
+// Staying on the side without the spike, you can run forever and collect stars
 func TestAlwaysAvoidable(t *testing.T) {
 	for seed := range uint64(20) {
 		w := New(seed)
@@ -27,7 +27,7 @@ func TestAlwaysAvoidable(t *testing.T) {
 	}
 }
 
-// 何もしなければ、いつかトゲに当たる
+// If you do nothing, you hit a spike sooner or later
 func TestSpikeEndsTheRun(t *testing.T) {
 	w := New(1)
 	for range 60 * 60 {

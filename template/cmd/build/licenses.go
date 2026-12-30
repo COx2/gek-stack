@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-// licenseText は配布物に含まれる Go モジュールのライセンス文をまとめます。
+// licenseText collects the licenses of the Go modules that are part of the game.
 func licenseText(app string) ([]byte, error) {
 	var mods []string
 	for _, t := range [][2]string{{"darwin", "arm64"}, {"windows", "amd64"}} {
@@ -41,7 +41,7 @@ func licenseText(app string) ([]byte, error) {
 			return nil, err
 		}
 		if len(files) == 0 {
-			return nil, fmt.Errorf("%s にライセンス文がありません", path)
+			return nil, fmt.Errorf("can't find the license of %s", path)
 		}
 		fmt.Fprintf(&b, "\n\n%s\n%s %s\n%s\n\n", line, path, version, line)
 		for _, name := range files {
@@ -59,7 +59,7 @@ func licenseText(app string) ([]byte, error) {
 	}
 	goroot := strings.TrimSpace(string(root))
 	text, err := os.ReadFile(filepath.Join(goroot, "LICENSE"))
-	if err != nil { // Homebrew の Go は 1 つ上に置く
+	if err != nil { // Go from Homebrew keeps it one folder up
 		if text, err = os.ReadFile(filepath.Join(goroot, "..", "LICENSE")); err != nil {
 			return nil, err
 		}
@@ -68,7 +68,7 @@ func licenseText(app string) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-// licenseFiles は dir から 3 階層までにあるライセンス文のファイルを、dir からの相対パスで返します。
+// licenseFiles finds the license files up to three levels deep in dir, as paths relative to dir.
 func licenseFiles(dir string) (files []string, err error) {
 	err = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {

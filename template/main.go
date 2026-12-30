@@ -1,4 +1,4 @@
-// YourGame は GEK Stack のテンプレートです。名前やバージョンは app.json に書きます。
+// YourGame is the template of GEK Stack. Its name and version are in app.json.
 package main
 
 import (
@@ -24,7 +24,7 @@ func main() {
 	if err := json.Unmarshal(appJSON, &app); err != nil {
 		log.Fatal(err)
 	}
-	// 記録やエラーは、インストール先ではなくユーザーの設定フォルダに書く
+	// Scores and errors go into the user's settings folder, not where the game is installed
 	var dir string
 	if base, err := os.UserConfigDir(); err == nil {
 		dir = filepath.Join(base, app.Exe)
@@ -34,7 +34,7 @@ func main() {
 	ebiten.SetWindowSize(game.Width, game.Height)
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
 	if err := ebiten.RunGame(game.New(dir)); err != nil && !errors.Is(err, ebiten.Termination) {
-		// Windows のゲームには標準エラー出力がないので、ファイルにも残す
+		// A game on Windows has no standard error output, so keep the error in a file as well
 		if dir != "" && os.MkdirAll(dir, 0o755) == nil {
 			_ = os.WriteFile(filepath.Join(dir, "error.log"), []byte(err.Error()+"\n"), 0o644)
 		}

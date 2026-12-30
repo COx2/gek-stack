@@ -1,9 +1,9 @@
 import { defineProduct, importDirectory, loc, shortcutComponent, target } from "kompou";
 import app from "../app.json";
 
-// インストーラーの定義。1 つの定義から .msi / .pkg / .dmg を作る。
-// 名前やバージョンは app.json、画面の文言は strings/ と pages/ に書く。
-// 先に cmd/build がゲーム本体を build/staging/ に用意するので、scripts/build.sh (Windows では build.bat) から使う。
+// The definition of the installers. The .msi, the .pkg and the .dmg all come from this one file.
+// The name and the version are in app.json, and the texts on the screen are in strings/ and pages/.
+// Start it with scripts/build.sh (build.bat on Windows): cmd/build first puts the game into build/staging/.
 
 const mac = target() !== "msi";
 

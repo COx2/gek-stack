@@ -1,5 +1,5 @@
 #!/bin/bash
-# ゲーム本体とインストーラーを作る。処理の本体は cmd/build にある。
+# Builds the game and its installers. The work is done by cmd/build.
 #
 #   scripts/build.sh [windows|macos|all]
 set -euo pipefail

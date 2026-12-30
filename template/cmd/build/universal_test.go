@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// object は中身が空の最小の Mach-O です。
+// object is the smallest possible Mach-O, with nothing in it.
 func object(cpu macho.Cpu, sub, tail uint32) []byte {
 	var b bytes.Buffer
 	_ = binary.Write(&b, binary.LittleEndian, []uint32{macho.Magic64, uint32(cpu), sub, uint32(macho.TypeExec), 0, 0, 0, 0, tail})

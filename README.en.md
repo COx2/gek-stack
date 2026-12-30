@@ -180,8 +180,6 @@ If you'd like to know a little more, these are for you.
 - [Sharing your game](docs/SHARING.en.md): what to tell people beforehand, and how they open it
 - [Signing](docs/SIGNING.en.md): how to reach more people, and what it costs
 
-The comments in the template and the messages of the build are only in Japanese for now. Sorry about that!
-
 ## Supported systems
 
 GEK Stack works for Windows and macOS today, and Linux is planned next. I'm afraid it doesn't cover the web or phones.
