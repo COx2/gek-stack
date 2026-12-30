@@ -71,15 +71,26 @@ jobs:
       - name: The installers are there
         run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
 
-      - name: Install the game, then uninstall it
+      - name: Install the game, play it, then uninstall it
+        timeout-minutes: 10
         run: |
           cd "$RUNNER_TEMP/quickstart/my-game/dist"
           app=/Applications/YourGame.app
           sudo installer -pkg YourGame-*.pkg -target /
           test -x "$app/Contents/MacOS/YourGame"
           test -s "$app/Contents/Resources/THIRD_PARTY_LICENSES.txt"
+          "$GITHUB_WORKSPACE/.github/scripts/play.sh" "$app" "$RUNNER_TEMP/mac.png"
           sudo installer -pkg "Uninstall YourGame"-*.pkg -target /
           if [ -e "$app" ]; then echo "$app is still there"; exit 1; fi
+
+      - name: Keep the pictures of the game
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Mac, ${{ matrix.route }}
+          path: ${{ runner.temp }}/*.png
+          if-no-files-found: ignore
+          retention-days: 14
 
   windows:
     name: Windows, ${{ matrix.route }}, ${{ matrix.shell }}
@@ -122,7 +133,8 @@ jobs:
         shell: bash
         run: .github/scripts/check-dist.sh "$RUNNER_TEMP/quickstart/my-game/dist"
 
-      - name: Install the game, then uninstall it
+      - name: Install the game, play it, then uninstall it
+        timeout-minutes: 10
         run: |
           $game = "$env:ProgramFiles\YourGame"
           $log = "$env:RUNNER_TEMP\msiexec.log"
@@ -137,7 +149,17 @@ jobs:
             foreach ($file in "YourGame.exe", "THIRD_PARTY_LICENSES.txt") {
               if (-not (Test-Path "$game\$file")) { throw "$file is missing after installing $($msi.Name)" }
             }
+            & "$env:GITHUB_WORKSPACE\.github\scripts\play.ps1" "$game\YourGame.exe" "$env:RUNNER_TEMP\$($msi.BaseName).png"
             Run-Msi "/x" $msi
             if (Test-Path $game) { throw "$game is still there after uninstalling $($msi.Name)" }
-            Write-Host "$($msi.Name): installed and uninstalled"
+            Write-Host "$($msi.Name): installed, played and uninstalled"
           }
+
+      - name: Keep the pictures of the game
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Windows, ${{ matrix.route }}, ${{ matrix.shell }}
+          path: ${{ runner.temp }}/*.png
+          if-no-files-found: ignore
+          retention-days: 14
