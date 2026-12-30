@@ -160,6 +160,8 @@ scripts\build.bat      # Windows
 
 如果也想让这些朋友玩到，可以看看[签名](docs/SIGNING.zh-CN.md)。签名需要花钱，刚开始的时候不准备也没关系。更详细的说明整理在[把游戏发给别人](docs/SHARING.zh-CN.md)里，需要时可以看看。
 
+还有一件重要的事。你的游戏里包含 Go、Ebitengine 等软件，**需要遵守它们的许可证的，是分发游戏的你。** 哪怕只发给一位朋友，也一样。需要的许可证文本，构建时会放进安装包。如果只发送可执行文件，或者添加了图片、声音、字体、程序库，请读一读[把许可证也一起交给对方](docs/SHARING.zh-CN.md#把许可证也一起交给对方)。
+
 ## 三个工具，两条原则
 
 | 工具 | 负责什么 |
@@ -177,7 +179,7 @@ scripts\build.bat      # Windows
 
 - [我的想法](docs/PRINCIPLES.zh-CN.md)：为什么选这三个，以及其他工具更合适的时候
 - [模板的结构和约定](docs/CONVENTIONS.zh-CN.md)：文件夹的划分和构建的流程
-- [把游戏发给别人](docs/SHARING.zh-CN.md)：想提前告诉对方的事，以及对方的打开方法
+- [把游戏发给别人](docs/SHARING.zh-CN.md)：要遵守的许可证、想提前告诉对方的事，以及对方的打开方法
 - [签名](docs/SIGNING.zh-CN.md)：让更多人能打开的方法和费用
 
 模板里的注释和构建时的提示是英文的。
@@ -196,3 +198,4 @@ Kompou 是我作为事业在开发的工具。它以 MIT 许可证开源，任�
 
 - [template/](template/) 采用 [0BSD](template/LICENSE)。用它做出来的游戏，不需要保留 GEK Stack 的名字或版权声明，请放心使用。复制过去的 `LICENSE`，记得删掉，或者换成你自己的。
 - 其他文档和图片采用 [MIT 许可证](LICENSE)。
+- 游戏里包含的 Go、Ebitengine 等软件，各有自己的许可证。分发时要做的事，整理在[把游戏发给别人](docs/SHARING.zh-CN.md#把许可证也一起交给对方)里。

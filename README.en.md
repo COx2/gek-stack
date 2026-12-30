@@ -160,6 +160,8 @@ There's one thing I'd like you to know: **not everyone can open an unsigned inst
 
 When you want to reach those people as well, have a look at [Signing](docs/SIGNING.en.md). It costs money, so there's no need to have it ready when you're just starting out. There's also a longer guide to [sharing your game](docs/SHARING.en.md), whenever you'd like it.
 
+One more thing matters. Your game contains software such as Go and Ebitengine, and **the person who has to keep their licenses is you, the one who shares the game.** That's true even when you give it to one friend. The build puts the license texts you need in the installers. If you share the executable alone, or add pictures, sounds, fonts or libraries, please read [Pass the licenses along, too](docs/SHARING.en.md#pass-the-licenses-along-too).
+
 ## Three tools, two principles
 
 | Tool | What it does |
@@ -177,7 +179,7 @@ If you'd like to know a little more, these are for you.
 
 - [The thinking behind it](docs/PRINCIPLES.en.md): why I chose these three, and when another tool may suit you better
 - [How the template is laid out](docs/CONVENTIONS.en.md): the folders, and how a build works
-- [Sharing your game](docs/SHARING.en.md): what to tell people beforehand, and how they open it
+- [Sharing your game](docs/SHARING.en.md): the licenses to keep, what to tell people beforehand, and how they open it
 - [Signing](docs/SIGNING.en.md): how to reach more people, and what it costs
 
 ## Supported systems
@@ -194,3 +196,4 @@ Kompou is a tool that I develop as my business. It's open source under the MIT L
 
 - [template/](template/) is under [0BSD](template/LICENSE). A game you make from it doesn't have to mention GEK Stack or keep the copyright notice, so please use it without a second thought. Just remember to delete the copied `LICENSE` or replace it with your own.
 - Everything else, the documents and the figures, is under the [MIT License](LICENSE).
+- Go, Ebitengine and the other software inside your game have licenses of their own. What to do when you share it is in [Sharing your game](docs/SHARING.en.md#pass-the-licenses-along-too).

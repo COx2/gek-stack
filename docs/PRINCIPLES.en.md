@@ -38,7 +38,7 @@ Can't draw? Can't write music? Please don't let that stop you. A circle, a trian
 
 - To change a color or a shape, just try a different number.
 - You can look back at what you changed in the Git history.
-- There are no asset licenses to look up, and no list of credits to put together.
+- You don't borrow any pictures or sounds, so there are no asset licenses to look up. (The [licenses](SHARING.en.md#pass-the-licenses-along-too) of the tools and libraries still apply.)
 
 If you enjoy making pictures or sounds, please do use them. Go's `embed` puts the files inside your executable.
 
@@ -54,7 +54,7 @@ When sharing takes a lot of steps, it slowly becomes a chore, doesn't it? So `sc
 You don't have to use all three. Take your time and find the shape that suits you.
 
 - If you want 3D, try adding a library such as Tetra3D to Ebitengine.
-- If you're only sharing with a few people nearby, sending the executable in a ZIP file is a perfectly good way, too.
+- If you're only sharing with a few people nearby, sending the executable in a ZIP file is a perfectly good way, too. Just remember to put the [license texts](SHARING.en.md#pass-the-licenses-along-too) in with it.
 - If you're making a desktop app that isn't a game, the building and sharing parts should still be useful.
 
 If you get to "Make it. Share it. Get it played.", any combination is a great success.

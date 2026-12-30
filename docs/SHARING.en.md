@@ -16,6 +16,35 @@ The `.dmg` holds both the installer and an uninstaller for later, so it's the on
 
 If the name of your game or your own name contains Japanese or other non-Latin characters, the English `.msi` isn't made, because its character set can't hold them. To share it with English speakers, it's safest to use plain Latin letters.
 
+## Pass the licenses along, too
+
+Your game contains software made by other people, such as Go and Ebitengine. All of it is free to use, but its licenses set some conditions for passing it on. **The person who has to keep them is the one who shares the game, and that's you. It's the same when you give it to just one friend, and when the game is free.**
+
+It's not as hard as it may sound. The main condition is to pass on the license texts, and the template's build collects the ones you need in `THIRD_PARTY_LICENSES.txt` and puts that file in the installers.
+
+| What you use | License | What to do when you share |
+| --- | --- | --- |
+| Go (the standard library, and the Go font used for the text in the game) | [BSD 3-Clause](https://go.dev/LICENSE) | Include the copyright notice and the license text |
+| Ebitengine | [Apache License 2.0](https://github.com/hajimehoshi/ebiten/blob/main/LICENSE) | Include the license text and the NOTICE that comes with it |
+| Libraries that Ebitengine uses | A license of their own | Include each license text |
+| Kompou | [MIT](https://github.com/cocotone/kompou/blob/main/LICENSE) | No notice is needed to share the installers you make. If you share Kompou itself, include its copyright notice and license text |
+| The GEK Stack template | [0BSD](../template/LICENSE) | Nothing at all |
+
+What to do depends a little on how you share it.
+
+| How you share it | What to do |
+| --- | --- |
+| `.msi`, `.pkg` or `.dmg` | Share it as it is. The license texts go into the install folder on Windows, and into `YourGame.app/Contents/Resources/` on a Mac |
+| The `.app` from `build/staging/macos/`, in a ZIP | Share it as it is. The license texts are inside the `.app` |
+| The `.exe` or another bare executable, in a ZIP | **The license texts aren't in there.** Please always put `build/staging/THIRD_PARTY_LICENSES.txt` in the same ZIP |
+
+Anything you add yourself needs a check from you.
+
+- **Go libraries**: the build collects their license texts, but it doesn't check what they ask for. Some ask you to publish your source code, for example, so please read the license before you use one.
+- **Pictures, sounds and fonts**: the build doesn't collect these. Make sure that you're allowed to share them. If they need a credit or a license text, include it in the way they ask, such as on a screen in the game or in a file next to it.
+
+This is only a rough guide. For the exact conditions, please read the licenses themselves.
+
 ## What to tell people beforehand
 
 A few words along with the file will help the other person open it with confidence.

@@ -20,6 +20,8 @@ scripts\build.bat      # Windows
 
 `dist/` に、Windows 用の `.msi` と、Mac 用の `.pkg`、`.dmg` ができあがります。だれかに渡して、遊んでもらってください。
 
+インストーラーには、Go や Ebitengine などのライセンス文 `THIRD_PARTY_LICENSES.txt` が入っています。インストーラーを使わず、`.exe` などの実行ファイルだけを渡すときは、`build/staging/` にある同じファイルを必ず添えてください。
+
 ---
 
 [GEK Stack](https://github.com/COx2/gek-stack) のテンプレートから作りました。テンプレートは 0BSD なので、この行も `LICENSE` も、気兼ねなく消したり書き換えたりしてください。

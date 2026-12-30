@@ -131,7 +131,7 @@ On Windows, use `scripts\build.bat` in the same way. All you need to have is Go 
 | 3. Package | Kompou makes the installers | `dist/` |
 
 - The work is written in Go, in `cmd/build`. `build.sh` and `build.bat` only call it, so nothing has to be written twice for Windows and the Mac.
-- The build collects the licenses of the libraries you use and ships them with the game. If it can't find one, it stops and tells you, so that you don't share the game without it.
+- The build collects the licenses of the libraries you use and ships them with the game. If it can't find one, it stops and tells you, so that you don't share the game without it. It doesn't collect the licenses of pictures, sounds and fonts you add, so please check those yourself with the help of [Sharing your game](SHARING.en.md#pass-the-licenses-along-too).
 - The icon is drawn again from the code in `internal/icon` every time. Change the code, and the next build has your new icon.
 - On a Mac, the build gives the `.app` a simple signature that belongs to nobody (an ad hoc signature). A build on Windows leaves it out, and that's fine.
 - To sign with a certificate, set the environment variables `SIGNING_MACOS` and `SIGNING_WINDOWS` to your settings files. The steps are in [Signing](SIGNING.en.md).

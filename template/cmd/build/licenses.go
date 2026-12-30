@@ -40,6 +40,9 @@ func licenseText(app string) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
+		if path == "golang.org/x/image" { // the Go fonts keep their license in a README
+			files = append(files, filepath.FromSlash("font/gofont/ttfs/README"))
+		}
 		if len(files) == 0 {
 			return nil, fmt.Errorf("can't find the license of %s", path)
 		}
