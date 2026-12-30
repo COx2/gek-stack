@@ -1,5 +1,6 @@
 /build/
 /dist/
+/signing/
 .DS_Store
 *.msi
 *.pkg
@@ -8,3 +9,6 @@
 *.exe
 installer/msi.d.ts
 rsrc_windows_*.syso
+*.p12
+*.pfx
+*.p8

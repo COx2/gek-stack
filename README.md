@@ -2,7 +2,7 @@
 
 **作って、渡して、遊んでもらう。**
 
-[English](README.en.md)
+日本語 | [English](README.en.md) | [简体中文](README.zh-CN.md)
 
 ![GEK Stack。作って、渡して、遊んでもらう。Go で書き、Ebitengine で動かし、Kompou で Windows の .msi と Mac の .pkg、.dmg にする](docs/images/gek.svg)
 
@@ -53,6 +53,8 @@ Windows の人には `.msi` を、Mac の人には `.dmg` を送ります。
 
 個人が作ったインストーラーを開くと、たいてい「確認できない開発元」という内容の警告が出ます。何も知らずに見ると不安になる画面なので、先にひとこと伝えておきましょう。そのまま送れる案内文を [渡し方](docs/SHARING.md) に用意しました。
 
+パソコンの設定によっては、署名のないインストーラーを開けない人もいます。その人にも届けたくなったら、[署名](docs/SIGNING.md) を読んでください。費用がかかるので、始めるときには要りません。
+
 ## 3 つの道具と、2 つの原則
 
 | 道具 | 受け持つこと |
@@ -69,6 +71,7 @@ Windows の人には `.msi` を、Mac の人には `.dmg` を送ります。
 - [考え方](docs/PRINCIPLES.md): なぜこの 3 つか。向かないのはどんなときか
 - [作り方の約束](docs/CONVENTIONS.md): フォルダの分け方、ビルドの流れ
 - [渡し方](docs/SHARING.md): 受け取った人の開き方、警告が出たとき
+- [署名](docs/SIGNING.md): 開ける人を増やす方法、費用と手順
 
 ## 対応する OS
 

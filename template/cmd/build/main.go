@@ -7,7 +7,10 @@
 //
 // 環境変数:
 //
-//	SIGNING=signing.json    kompou の署名設定。省略時は署名なし (macOS で作った .app だけ ad-hoc 署名)
+//	SIGNING_MACOS=signing/macos.json        .pkg と .dmg の署名設定 (kompou の --signing)
+//	SIGNING_WINDOWS=signing/windows.json    .msi の署名設定
+//
+// 省略した OS の分は署名なしで作ります (macOS で作った .app だけ ad-hoc 署名)。
 package main
 
 import (
@@ -48,6 +51,15 @@ func build(windows, macos bool) error {
 	if _, err := exec.LookPath("kompou"); err != nil {
 		return errors.New("kompou が見つかりません。https://cocotone.github.io/kompou/ の手順で入れてください")
 	}
+	// 署名の道具は OS ごとに違うので、設定も分ける
+	signWindows, signMac := os.Getenv("SIGNING_WINDOWS"), os.Getenv("SIGNING_MACOS")
+	for _, s := range []string{signWindows, signMac} {
+		if s != "" {
+			if _, err := os.Stat(s); err != nil {
+				return fmt.Errorf("署名の設定ファイルを読めません: %w", err)
+			}
+		}
+	}
 	app, err := loadApp("app.json")
 	if err != nil {
 		return err
@@ -85,24 +97,24 @@ func build(windows, macos bool) error {
 	}
 	out := "dist/" + app.Exe + "-" + app.Version
 	steps = nil
-	pack := func(file string, args ...string) {
+	pack := func(signing, file string, args ...string) {
 		args = append([]string{"build", "installer/installer.ts", "-o", out + file}, args...)
-		if s := os.Getenv("SIGNING"); s != "" {
-			args = append(args, "--signing", s)
+		if signing != "" {
+			args = append(args, "--signing", signing)
 		}
 		steps = append(steps, func() error { return run(nil, "kompou", args...) })
 	}
 	if windows { // .msi は 1 言語につき 1 ファイル
 		if latin(app.Name + app.Maker) {
-			pack("-windows-x64-en.msi", "--target", "msi", "--culture", "en-US")
+			pack(signWindows, "-windows-x64-en.msi", "--target", "msi", "--culture", "en-US")
 		} else {
 			fmt.Println("名前に日本語などが入っているので、英語版の .msi は省きます (英語版の文字コードでは表せません)")
 		}
-		pack("-windows-x64-ja.msi", "--target", "msi", "--culture", "ja-JP")
+		pack(signWindows, "-windows-x64-ja.msi", "--target", "msi", "--culture", "ja-JP")
 	}
 	if macos {
-		pack("-macos-universal.pkg", "--target", "pkg")
-		pack("-macos-universal.dmg", "--target", "dmg")
+		pack(signMac, "-macos-universal.pkg", "--target", "pkg")
+		pack(signMac, "-macos-universal.dmg", "--target", "dmg")
 	}
 	if err := parallel(steps...); err != nil {
 		return err

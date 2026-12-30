@@ -2,9 +2,9 @@
 
 **Make it. Share it. Get it played.**
 
-[日本語](README.md)
+[日本語](README.md) | English | [简体中文](README.zh-CN.md)
 
-![GEK Stack: write it in Go, run it with Ebitengine, turn it into Windows and Mac installers with Kompou](docs/images/gek.svg)
+![GEK Stack: write it in Go, run it with Ebitengine, turn it into Windows and Mac installers with Kompou](docs/images/gek.en.svg)
 
 You wrote a small game on Sunday, and you want your friends to play it, whether they use Windows or a Mac. GEK Stack is a set of tools and habits for that: write it in Go, run it with Ebitengine, and turn it into installers with Kompou.
 
@@ -18,6 +18,8 @@ cp -R gek-stack/template my-game
 cd my-game
 go run .
 ```
+
+On Windows, you can copy `template` in File Explorer instead.
 
 A small one-button game starts.
 
@@ -36,6 +38,8 @@ scripts\build.bat      # Windows
 
 The installers for Windows (`.msi`, in English and Japanese) and for the Mac (`.dmg` and `.pkg`) appear in `dist/`. You can build all of them on either system.
 
+The name of the game and your own name need plain Latin letters for the English `.msi`.
+
 ## 3. Get it played
 
 Send the `.msi` to people on Windows and the `.dmg` to people on a Mac.
@@ -48,7 +52,13 @@ An installer made by an individual usually brings up a warning about an unknown 
 >
 > **Mac:** Open the .pkg in the .dmg and close the warning. Then open System Settings > Privacy & Security, scroll down and choose "Open Anyway".
 
-On some Windows 11 PCs, Smart App Control blocks unsigned files with no such button. Don't ask anyone to turn it off for a game.
+**Not everyone can open an unsigned installer.** On Windows 11 PCs where Smart App Control is on, unsigned files are generally blocked with no button to continue, and computers managed by a company or a school may refuse them too. Don't ask anyone to turn their protection off for a game.
+
+Signing lets more people open it. For the Mac it takes the Apple Developer Program (99 USD a year). For Windows it takes a certificate from a certificate authority, or Microsoft's Artifact Signing (individuals in the USA and Canada only). The build takes a [Kompou signing file](https://github.com/cocotone/kompou/blob/main/docs/signing.md) for each system:
+
+```sh
+SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/build.sh
+```
 
 ## Three tools, two principles
 
