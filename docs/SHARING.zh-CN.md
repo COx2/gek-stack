@@ -18,32 +18,36 @@
 
 ## 把许可证也一起交给对方
 
-你的游戏里，包含了 Go、Ebitengine 等由别人制作的软件。它们都可以免费使用，不过许可证里写明了分发时要遵守的条件。**需要遵守这些条件的，是分发游戏的人，也就是你。哪怕只发给一位朋友，哪怕游戏是免费的，也一样。**
+你的游戏里，包含了 Go、Ebitengine 等由别人制作的软件。它们都可以免费使用，不过许可证里写明了分发时的条件。**需要确认并遵守这些条件的，是分发游戏的人，也就是你。哪怕只发给一位朋友，哪怕游戏是免费的，也请按这个想法来准备。**
 
-不过，不用紧张。最主要的条件就是“把许可证文本一起交给对方”。模板在构建时，会把需要的文本收集到 `THIRD_PARTY_LICENSES.txt`，并放进安装包。
+这一节是制作模板时查到的内容的笔记，不是法律建议。其中可能有错误或遗漏，所以在分发之前，请自己读一读各个许可证的原文。如果拿不准，或者是在工作中分发，建议咨询律师等专业人士。
 
-| 用到的东西 | 许可证 | 分发时要做的事 |
+### 原文中的部分条件
+
+这里没有列出全部条件。
+
+| 用到的东西 | 许可证 | 原文中的条件举例 |
 | --- | --- | --- |
-| Go（标准库，以及游戏文字所用的 Go 字体） | [BSD 3-Clause](https://go.dev/LICENSE) | 附上版权声明和许可证文本 |
-| Ebitengine | [Apache License 2.0](https://github.com/hajimehoshi/ebiten/blob/main/LICENSE) | 附上许可证文本和它自带的 NOTICE |
-| Ebitengine 使用的程序库 | 各自的许可证 | 附上各自的许可证文本 |
-| Kompou | [MIT](https://github.com/cocotone/kompou/blob/main/LICENSE) | 只分发做好的安装包时，不需要声明。分发 Kompou 本身时，请附上版权声明和许可证文本 |
-| GEK Stack 的模板 | [0BSD](../template/LICENSE) | 什么都不用做 |
+| Go（标准库，以及游戏文字所用的 Go 字体） | [BSD 3-Clause](https://go.dev/LICENSE) | 以可执行文件的形式分发时，在附带的文档等材料中载明版权声明、条件和免责声明。未经许可，不用作者的名字为产品背书或宣传 |
+| Ebitengine | [Apache License 2.0](https://github.com/hajimehoshi/ebiten/blob/main/LICENSE) | 向接收者提供许可证的副本。如果有 NOTICE 文件，也要附上其中的声明。修改了文件时，要在文件中注明 |
+| Ebitengine 使用的程序库 | 各自的许可证 | 请查看收集在 `THIRD_PARTY_LICENSES.txt` 里的文本 |
+| Kompou | [MIT](https://github.com/cocotone/kompou/blob/main/LICENSE) | 分发 Kompou 本身时，要包含版权声明和许可证文本。对于用它做出的安装包，它的 [README](https://github.com/cocotone/kompou#license) 写明不要求标注 Kompou |
+| GEK Stack 的模板 | [0BSD](../template/LICENSE) | 没有要求保留版权声明的条件 |
 
-根据分发方式的不同，要做的事也稍有不同。
+### 构建能帮忙的事，和帮不上的事
 
-| 分发方式 | 要做的事 |
+模板在构建时，会把找到的许可证文本收集到 `THIRD_PARTY_LICENSES.txt`，并放进安装包。**不过，它只是帮你做准备，并不保证需要的内容都已齐全，也不保证已经满足条件。** 它是按 `LICENSE`、`NOTICE` 等文件名来查找的，所以会漏掉其他名字的文件，以及只写在源代码里的声明。分发之前，请先把内容读一遍，确认一下。
+
+| 分发方式 | 许可证文本的位置 |
 | --- | --- |
-| `.msi`、`.pkg`、`.dmg` | 直接发送就好。许可证文本在 Windows 上会放进安装文件夹，在 Mac 上位于 `YourGame.app/Contents/Resources/` |
-| 把 `build/staging/macos/` 里的 `.app` 压缩成 ZIP | 直接发送就好。许可证文本就在 `.app` 里面 |
-| 把 `.exe` 等可执行文件压缩成 ZIP | **里面没有许可证文本。** 请务必把 `build/staging/THIRD_PARTY_LICENSES.txt` 放进同一个 ZIP |
+| `.msi`、`.pkg`、`.dmg` | 在 Windows 上会放进安装文件夹，在 Mac 上位于 `YourGame.app/Contents/Resources/` |
+| 把 `build/staging/macos/` 里的 `.app` 压缩成 ZIP | 在 `.app` 里面 |
+| 把 `.exe` 等可执行文件压缩成 ZIP | **里面没有。** 请把 `build/staging/THIRD_PARTY_LICENSES.txt` 放进同一个 ZIP |
 
-你自己添加的东西，需要由你来确认。
+你自己添加的东西，也别忘了确认。
 
-- **Go 的程序库**：构建会收集许可证文本，但不会检查里面的条件。比如，有的许可证会要求公开源代码，所以使用之前请先读一读。
-- **图片、声音和字体**：构建不会收集这些。请确认它们是否允许分发。如果需要署名或附上许可证文本，请按照对方要求的方式加进去，比如放在游戏画面里，或者放在附带的文件里。
-
-这里写的只是大致的说明。准确的条件，请以各个许可证的原文为准。
+- **Go 的程序库**：构建不会检查许可证里的条件。比如，有的许可证会要求公开源代码，所以使用之前请先读一读。
+- **图片、声音和字体**：构建不会收集这些。请查看来源处的条件，确认是否允许分发，以及是否需要署名或附上许可证文本。
 
 ## 想提前告诉对方的事
 

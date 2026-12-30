@@ -20,7 +20,7 @@ scripts\build.bat      # Windows
 
 `dist/` に、Windows 用の `.msi` と、Mac 用の `.pkg`、`.dmg` ができあがります。だれかに渡して、遊んでもらってください。
 
-インストーラーには、Go や Ebitengine などのライセンス文 `THIRD_PARTY_LICENSES.txt` が入っています。インストーラーを使わず、`.exe` などの実行ファイルだけを渡すときは、`build/staging/` にある同じファイルを必ず添えてください。
+インストーラーには、ビルドが見つけた Go や Ebitengine などのライセンス文を集めた `THIRD_PARTY_LICENSES.txt` が入ります。漏れがあるかもしれませんので、配る前に中身と、それぞれのライセンスの原文を確かめてください。`.exe` などの実行ファイルだけを渡すときは、`build/staging/` にある同じファイルを添えてください。
 
 ---
 

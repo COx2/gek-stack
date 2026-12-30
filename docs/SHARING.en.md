@@ -18,32 +18,36 @@ If the name of your game or your own name contains Japanese or other non-Latin c
 
 ## Pass the licenses along, too
 
-Your game contains software made by other people, such as Go and Ebitengine. All of it is free to use, but its licenses set some conditions for passing it on. **The person who has to keep them is the one who shares the game, and that's you. It's the same when you give it to just one friend, and when the game is free.**
+Your game contains software made by other people, such as Go and Ebitengine. All of it is free to use, but its licenses set conditions for passing it on. **The person who has to check and keep them is the one who shares the game, and that's you. Please prepare with that in mind even when you give it to just one friend, and even when the game is free.**
 
-It's not as hard as it may sound. The main condition is to pass on the license texts, and the template's build collects the ones you need in `THIRD_PARTY_LICENSES.txt` and puts that file in the installers.
+This section is a note of what I looked up while making the template. It isn't legal advice, and it may contain mistakes or leave things out, so please read the licenses themselves before you share your game. If you're unsure, or if you share it as part of your work, I'd recommend asking a lawyer or another qualified professional.
 
-| What you use | License | What to do when you share |
+### Some of the conditions in the licenses
+
+This isn't a complete list.
+
+| What you use | License | Examples of its conditions |
 | --- | --- | --- |
-| Go (the standard library, and the Go font used for the text in the game) | [BSD 3-Clause](https://go.dev/LICENSE) | Include the copyright notice and the license text |
-| Ebitengine | [Apache License 2.0](https://github.com/hajimehoshi/ebiten/blob/main/LICENSE) | Include the license text and the NOTICE that comes with it |
-| Libraries that Ebitengine uses | A license of their own | Include each license text |
-| Kompou | [MIT](https://github.com/cocotone/kompou/blob/main/LICENSE) | No notice is needed to share the installers you make. If you share Kompou itself, include its copyright notice and license text |
-| The GEK Stack template | [0BSD](../template/LICENSE) | Nothing at all |
+| Go (the standard library, and the Go font used for the text in the game) | [BSD 3-Clause](https://go.dev/LICENSE) | When you share it in binary form, reproduce the copyright notice, the conditions and the disclaimer in the documentation or other materials. Don't use the authors' names to endorse or promote your product without permission |
+| Ebitengine | [Apache License 2.0](https://github.com/hajimehoshi/ebiten/blob/main/LICENSE) | Give recipients a copy of the license. If there's a NOTICE file, include its notices. If you change files, say so in them |
+| Libraries that Ebitengine uses | A license of their own | Please check the texts collected in `THIRD_PARTY_LICENSES.txt` |
+| Kompou | [MIT](https://github.com/cocotone/kompou/blob/main/LICENSE) | If you share Kompou itself, include its copyright notice and license text. For the installers you make, its [README](https://github.com/cocotone/kompou#license) says that Kompou requires no attribution |
+| The GEK Stack template | [0BSD](../template/LICENSE) | It has no condition to keep the copyright notice |
 
-What to do depends a little on how you share it.
+### What the build can and can't do for you
 
-| How you share it | What to do |
+The template's build collects the license texts it finds in `THIRD_PARTY_LICENSES.txt` and puts that file in the installers. **It's only there to help you prepare. It doesn't guarantee that everything you need is there, or that the conditions are met.** It looks for file names such as `LICENSE` and `NOTICE`, so it misses files with other names and notices that are only in the source code. Please read through the file once before you share your game.
+
+| How you share it | Where the license texts are |
 | --- | --- |
-| `.msi`, `.pkg` or `.dmg` | Share it as it is. The license texts go into the install folder on Windows, and into `YourGame.app/Contents/Resources/` on a Mac |
-| The `.app` from `build/staging/macos/`, in a ZIP | Share it as it is. The license texts are inside the `.app` |
-| The `.exe` or another bare executable, in a ZIP | **The license texts aren't in there.** Please always put `build/staging/THIRD_PARTY_LICENSES.txt` in the same ZIP |
+| `.msi`, `.pkg` or `.dmg` | They go into the install folder on Windows, and into `YourGame.app/Contents/Resources/` on a Mac |
+| The `.app` from `build/staging/macos/`, in a ZIP | Inside the `.app` |
+| The `.exe` or another bare executable, in a ZIP | **They aren't in there.** Please put `build/staging/THIRD_PARTY_LICENSES.txt` in the same ZIP |
 
-Anything you add yourself needs a check from you.
+Please remember to check the things you add yourself, too.
 
-- **Go libraries**: the build collects their license texts, but it doesn't check what they ask for. Some ask you to publish your source code, for example, so please read the license before you use one.
-- **Pictures, sounds and fonts**: the build doesn't collect these. Make sure that you're allowed to share them. If they need a credit or a license text, include it in the way they ask, such as on a screen in the game or in a file next to it.
-
-This is only a rough guide. For the exact conditions, please read the licenses themselves.
+- **Go libraries**: the build doesn't check what their licenses ask for. Some ask you to publish your source code, for example, so please read the license before you use one.
+- **Pictures, sounds and fonts**: the build doesn't collect these. Please check the terms where you got them, to see whether you may share them and whether they need a credit or a license text.
 
 ## What to tell people beforehand
 
