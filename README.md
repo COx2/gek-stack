@@ -1,22 +1,22 @@
 # GEK Stack
 
-**作って、渡して、遊んでもらう。**
+**Make it. Share it. Get it played.**
 
-日本語 | [English](README.en.md) | [简体中文](README.zh-CN.md)
+English | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
 
-![GEK Stack。作って、渡して、遊んでもらう。Go で書き、Ebitengine で動かし、Kompou で Windows の .msi と Mac の .pkg、.dmg にする](docs/images/gek.svg)
+![GEK Stack: write it in Go, run it with Ebitengine, turn it into Windows and Mac installers with Kompou](docs/images/gek.svg)
 
-日曜日に書いた小さなゲームを、Windows の友だちにも、Mac の友だちにも遊んでもらう。そんな楽しみを、だれでも気軽に味わえたらいいなと思って、道具と作り方をひとまとめにしました。それが GEK Stack です。
+You wrote a small game on Sunday, and now your friends are playing it, on Windows and on their Macs. I'd love for anyone to be able to enjoy that feeling, so I put the tools and the know-how together in one place. That's GEK Stack.
 
-Go で書いて、Ebitengine で動かして、Kompou でインストーラーにします。
+You write the game in Go, run it with Ebitengine, and turn it into installers with Kompou.
 
 ## Quick start
 
-まずは、インストーラーができるところまで体験してみましょう。下のコマンドをコピーして、貼り付けるだけで大丈夫です。
+Let's start by going all the way to finished installers. Just copy the commands and paste them in. You don't need to understand them yet.
 
-### Mac（Homebrew があるとき）
+### Mac, with Homebrew
 
-[Homebrew](https://brew.sh/ja/) をお使いなら、ターミナルにこのまま貼り付けてください。
+If you use [Homebrew](https://brew.sh/), paste this into Terminal.
 
 ```sh
 brew install go
@@ -29,9 +29,9 @@ scripts/build.sh
 open dist
 ```
 
-### Mac（Homebrew がないとき）
+### Mac, without Homebrew
 
-Homebrew がなくても大丈夫です。Kompou と Go を、それぞれの公式の配布元から直接入れます。
+No Homebrew? No problem. This gets Kompou and Go straight from their official sources.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/cocotone/kompou/main/install.sh | sh
@@ -39,9 +39,9 @@ curl -fL -o /tmp/go.pkg "https://go.dev/dl/go1.27.5.darwin-$(uname -m | sed s/x8
 sudo installer -pkg /tmp/go.pkg -target /
 ```
 
-最後にパスワードを聞かれたら、Mac にログインするときのパスワードを入れてください。入力した文字は画面に出ませんが、ちゃんと届いています。
+When it asks for a password, type the one you log in to your Mac with. Nothing appears as you type, but don't worry, it's being entered.
 
-終わったら、**ターミナルを開き直してから**、続きを貼り付けてください。
+When that's done, **open a new Terminal window** and paste the rest.
 
 ```sh
 curl -fsSL https://github.com/COx2/gek-stack/archive/refs/heads/main.tar.gz | tar xz
@@ -51,9 +51,9 @@ scripts/build.sh
 open dist
 ```
 
-### Windows（winget があるとき）
+### Windows, with winget
 
-PowerShell でも、コマンド プロンプトでも、お好きなほうを開いてください。貼り付ける内容は同じです。まずは道具をそろえます。
+Open PowerShell or Command Prompt, whichever you like. The commands are the same in both. Let's get the tools first.
 
 ```bat
 winget install -e --source winget --id GoLang.Go
@@ -61,7 +61,7 @@ winget install -e --source winget --id Git.Git
 powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex"
 ```
 
-終わったら、**ウィンドウを開き直してから**、続きを貼り付けてください。
+When that's done, **open a new window** and paste the rest.
 
 ```bat
 git clone https://github.com/COx2/gek-stack
@@ -71,9 +71,9 @@ scripts\build.bat
 explorer dist
 ```
 
-### Windows（winget がないとき）
+### Windows, without winget
 
-「winget が見つからない」という内容のメッセージが出ても大丈夫です。Kompou と Go を、それぞれの公式の配布元から直接入れます。こちらも、PowerShell とコマンド プロンプトのどちらでも使えます。
+If it says that winget can't be found, that's all right. This gets Kompou and Go straight from their official sources. It works in both PowerShell and Command Prompt, too.
 
 ```bat
 powershell -c "irm https://raw.githubusercontent.com/cocotone/kompou/main/install.ps1 | iex"
@@ -81,7 +81,7 @@ curl.exe -fLo go.msi https://go.dev/dl/go1.27.5.windows-amd64.msi
 msiexec /i go.msi /passive
 ```
 
-「変更を加えることを許可しますか？」と聞かれたら、内容を確かめて「はい」を選んでください。Go のインストール画面が閉じたら、**ウィンドウを開き直してから**、続きを貼り付けてください。Git を入れる必要はありません。
+When Windows asks whether to allow changes, have a look and choose "Yes". Once the Go installer has closed, **open a new window** and paste the rest. You don't need to install Git.
 
 ```bat
 curl.exe -fLo gek-stack.zip https://github.com/COx2/gek-stack/archive/refs/heads/main.zip
@@ -92,9 +92,9 @@ scripts\build.bat
 explorer dist
 ```
 
-### できあがり
+### There they are
 
-開いたフォルダに、Windows 用と Mac 用のインストーラーが並んでいます。Windows でも Mac でも、お持ちのパソコン 1 台で両方作れます。
+The folder that opens has installers for both Windows and the Mac, all made on your one computer. It works the same way from either system.
 
 ```text
 dist/
@@ -105,85 +105,95 @@ dist/
 └── Uninstall YourGame-0.1.0-macos-universal.pkg
 ```
 
-中に入っているのは、ボタン 1 つで遊ぶ小さなゲームです。自分のパソコンに合うものを開いて、遊んでみてください。
+Inside is a small one-button game. Open the installer for your computer and have a go.
 
-![テンプレートのゲーム。白い輪の上を走り、赤いトゲをよけて黄色い星を集める](docs/images/yourgame.png)
+![The template game: run around a white ring, avoid the red spikes and collect the yellow stars](docs/images/yourgame.png)
 
-- はじめてのビルドでは、ライブラリをダウンロードするので少し時間がかかります。
-- Ebitengine を入れる作業は要りません。Go が自動で用意してくれます。
-- うまく入らないときは、[Go](https://go.dev/dl/) 1.27.5 以降、[Kompou](https://cocotone.github.io/kompou/) 1.4.3 以降、[Git](https://git-scm.com/) を、それぞれのページから入れてください。
+- The first build takes a little longer, because it downloads the libraries.
+- There's no need to install Ebitengine. Go fetches it for you.
+- If something won't install, you can get [Go](https://go.dev/dl/) 1.27.5 or later, [Kompou](https://cocotone.github.io/kompou/) 1.4.3 or later and [Git](https://git-scm.com/) from their own pages.
 
-ここまでできたら、あとは中身を自分のゲームに変えていくだけです。
+If you've made it this far, the hard part is over. From here on, you're turning it into a game of your own.
 
-## 1. 作る
+## 1. Make it
 
-`my-game` フォルダでこのコマンドを実行すると、インストーラーを作らずに、すぐゲームを動かせます。
+While you're working on the game, you don't have to make installers every time. Run this in the `my-game` folder and it starts right away.
 
 ```sh
 go run .
 ```
 
-Mac で「developer tools」が見つからないという内容のメッセージが出たら、次のように実行してみてください。Apple の開発ツールを入れなくても動きます。
+If your Mac says that no developer tools were found, try it like this instead. You don't need to install Apple's developer tools.
 
 ```sh
 CGO_ENABLED=0 go run .
 ```
 
-絵も音もアイコンも、短いコードでできています。色を変えてみる、トゲを増やしてみる、まるごと別のゲームにしてしまう。どこから触ってもかまいませんので、気になったところから自由に書き換えてみてください。
+The graphics, the sounds and the icon are all short pieces of code. Try changing a color, add a few more spikes, or turn it into a completely different game. There's no wrong place to start, so go with whatever catches your eye.
 
-## 2. 渡す
+## 2. Share it
 
-`app.json` を開いて、ゲームの名前（`name`）、自分の名前（`maker`）、自分だけの ID（`identifier`）を書いてみましょう。それぞれの書き方は [作り方の約束](docs/CONVENTIONS.md#appjson) で紹介しています。
+Open `app.json` and fill in the name of your game (`name`), your own name (`maker`) and an ID that only you use (`identifier`, such as `io.github.<your user name>.<your game>`). There's more about each of them in [How the template is laid out](docs/CONVENTIONS.md#appjson). If you'd like the English `.msi` too, please use plain Latin letters in `name` and `maker`.
 
-書けたら、もう一度ビルドするだけです。
+Then all that's left is to build again.
 
 ```sh
 scripts/build.sh       # Mac
 scripts\build.bat      # Windows
 ```
 
-## 3. 遊んでもらう
+## 3. Get it played
 
-Windows の人には `.msi` を、Mac の人には `.dmg` を送ってあげてください。
+Send the `.msi` to your friends on Windows and the `.dmg` to your friends on a Mac.
 
-個人が作ったインストーラーを開くと、たいてい「確認できない開発元」という内容の警告が出ます。ゲームに問題があるわけではないのですが、何も知らずに見ると、ちょっと不安になってしまいますよね。先にひとこと伝えておくと、受け取った人も安心できると思います。そのまま送れる案内文を [渡し方](docs/SHARING.md) に用意しましたので、よかったら使ってください。
+An installer made by an individual usually brings up a warning about an unknown developer. Nothing is wrong with your game, but the warning can be a little unsettling if you don't see it coming, so it's kind to mention it beforehand. Here's a message you're welcome to use, in your own words if you like:
 
-パソコンの設定によっては、署名のないインストーラーをどうしても開けない人もいます。その人にも届けたくなったら、[署名](docs/SIGNING.md) を読んでみてください。費用がかかるものなので、始めるときに用意しておかなくても大丈夫です。
+> I made a game, and I'd be happy if you gave it a try! I made it on my own and it isn't signed, so your computer will show a warning. Please go on only if you got the file directly from me.
+>
+> **Windows:** Open the file. When "Windows protected your PC" appears, choose "More info", then "Run anyway".
+>
+> **Mac:** Open the .pkg in the .dmg and close the warning. Then open System Settings > Privacy & Security, scroll down and choose "Open Anyway".
+>
+> If it still won't open, your computer's settings are probably blocking it. Please leave them as they are and just let me know.
 
-もうひとつ、大切なことがあります。ゲームには Go や Ebitengine などのソフトウェアが入っていて、**そのライセンスを守るのは、ゲームを配るあなたです。** 友だち 1 人に渡すときも同じです。ビルドは、見つけたライセンス文を集めてインストーラーに入れますが、それで十分とは限りません。配る前に [ライセンスも一緒に渡しましょう](docs/SHARING.md#ライセンスも一緒に渡しましょう) を読んで、それぞれの原文を確かめてください。
+There's one thing I'd like you to know: **not everyone can open an unsigned installer.** On Windows 11 PCs where Smart App Control is on, unsigned files are generally blocked with no button to continue, and computers managed by a company or a school may refuse them too. Please don't ask anyone to turn their protection off for a game. Playing it together on your computer is fun, too.
 
-## 3 つの道具と、2 つの原則
+When you want to reach those people as well, have a look at [Signing](docs/SIGNING.md). It costs money, so there's no need to have it ready when you're just starting out. There's also a longer guide to [sharing your game](docs/SHARING.md), whenever you'd like it.
 
-| 道具 | 受け持つこと |
+One more thing matters. Your game contains software such as Go and Ebitengine, and **the person who has to keep their licenses is you, the one who shares the game.** That's true even when you give it to one friend. The build collects the license texts it finds and puts them in the installers, but that may not be all you need. Before you share your game, please read [Pass the licenses along, too](docs/SHARING.md#pass-the-licenses-along-too) and check the licenses themselves.
+
+## Three tools, two principles
+
+| Tool | What it does |
 | --- | --- |
-| [**G**o](https://go.dev/) | 書いて、両方の OS 用にビルドする |
-| [**E**bitengine](https://ebitengine.org/) | 描いて、鳴らして、動かす |
-| [**K**ompou](https://cocotone.github.io/kompou/) | インストーラーにして、届ける |
+| [**G**o](https://go.dev/) | You write the game in it, and it builds for both systems |
+| [**E**bitengine](https://ebitengine.org/) | Draws, plays sounds and runs the game |
+| [**K**ompou](https://cocotone.github.io/kompou/) | Makes the installers that people receive |
 
-- **Code-made assets**: 素材も、コードで作る。
-- **One-command build**: ビルドは、コマンド 1 つ。
+- **Code-made assets**: the graphics and sounds are code, too.
+- **One-command build**: one command makes everything you hand out.
 
-どれも決まりではなく、「こうすると楽でしたよ」というおすすめです。合わないところがあれば、遠慮なく取り替えてください。
+None of these are rules. They're just things that made life easier for me, so please feel free to swap out whatever doesn't suit you.
 
-もう少し知りたくなったら、こちらもどうぞ。
+If you'd like to know a little more, these are for you.
 
-- [考え方](docs/PRINCIPLES.md): この 3 つを選んだ理由と、ほかの道具が向いているときのこと
-- [作り方の約束](docs/CONVENTIONS.md): フォルダの分け方と、ビルドの流れ
-- [渡し方](docs/SHARING.md): 守りたいライセンスと、先にお伝えしておくこと、受け取った人の開き方
-- [署名](docs/SIGNING.md): もっと多くの人に開いてもらう方法と、その費用
+- [The thinking behind it](docs/PRINCIPLES.md): why I chose these three, and when another tool may suit you better
+- [How the template is laid out](docs/CONVENTIONS.md): the folders, and how a build works
+- [Sharing your game](docs/SHARING.md): the licenses to keep, what to tell people beforehand, and how they open it
+- [Signing](docs/SIGNING.md): how to reach more people, and what it costs
 
-## 対応する OS
+## Supported systems
 
-今は Windows と macOS に対応しています。次は Linux を予定していますので、楽しみにしていてください。Web とスマートフォンには対応していません。ごめんなさい。
+GEK Stack works for Windows and macOS today, and Linux is planned next. I'm afraid it doesn't cover the web or phones.
 
-## この場所について
+## About this place
 
-個人の趣味のプロジェクトです。お返事が遅くなったり、ご要望に応えられなかったりすることもありますが、気長にお付き合いいただけると助かります。GEK Stack で何か作ったら、どんなに小さなものでも、Issue で教えてもらえるととてもうれしいです。
+This is a personal hobby project. I may be slow to reply, and I can't promise to do everything I'm asked, so thank you for being patient with me. If you make something with GEK Stack, however small, I'd be delighted to hear about it in an issue.
 
-Kompou は、私が事業として手がけているツールです。MIT ライセンスのオープンソースで、どなたでも無料で使えます。GEK Stack は、それを自分の趣味で思いきり使って遊ぶために始めました。
+Kompou is a tool that I develop as my business. It's open source under the MIT License, and free for everyone to use. I started GEK Stack to have as much fun with it as I can in my own hobby.
 
-## ライセンス
+## License
 
-- [template/](template/) は [0BSD](template/LICENSE) です。コピーして作ったゲームに、GEK Stack の名前や著作権表示を残す必要はありません。コピーした `LICENSE` は、消すか、自分のものに差し替えておきましょう。
-- それ以外の文書と図は [MIT](LICENSE) です。
-- あなたのゲームに入る Go や Ebitengine などには、それぞれのライセンスがあります。配る前に確かめたいことを、[渡し方](docs/SHARING.md#ライセンスも一緒に渡しましょう) にまとめました（法律的な助言ではありません）。
+- [template/](template/) is under [0BSD](template/LICENSE). A game you make from it doesn't have to mention GEK Stack or keep the copyright notice, so please use it without a second thought. Just remember to delete the copied `LICENSE` or replace it with your own.
+- Everything else, the documents and the figures, is under the [MIT License](LICENSE).
+- Go, Ebitengine and the other software inside your game have licenses of their own. Things to check before you share it are in [Sharing your game](docs/SHARING.md#pass-the-licenses-along-too). (That page isn't legal advice.)

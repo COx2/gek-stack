@@ -1,6 +1,6 @@
 # 我的想法
 
-[日本語](PRINCIPLES.md) | [English](PRINCIPLES.en.md) | 简体中文
+[English](PRINCIPLES.md) | [日本語](PRINCIPLES.ja.md) | 简体中文
 
 GEK Stack 想帮你实现的，只有一件事。
 

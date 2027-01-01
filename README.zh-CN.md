@@ -2,7 +2,7 @@
 
 **做出来，发出去，请人来玩。**
 
-[日本語](README.md) | [English](README.en.md) | 简体中文
+[English](README.md) | [日本語](README.ja.md) | 简体中文
 
 ![GEK Stack：用 Go 编写，用 Ebitengine 运行，用 Kompou 做成 Windows 和 Mac 的安装包](docs/images/gek.zh-CN.svg)
 

@@ -1,71 +1,71 @@
-# 考え方
+# The thinking behind it
 
-日本語 | [English](PRINCIPLES.en.md) | [简体中文](PRINCIPLES.zh-CN.md)
+English | [日本語](PRINCIPLES.ja.md) | [简体中文](PRINCIPLES.zh-CN.md)
 
-GEK Stack がかなえたいことは、1 つだけです。
+There's just one thing GEK Stack hopes to do for you.
 
-**作って、渡して、遊んでもらう。**
+**Make it. Share it. Get it played.**
 
-作ったものが自分のパソコンの中だけで終わらず、だれかの画面で動いて、楽しんでもらえる。そのうれしさまで、できるだけ楽にたどり着けるように、道具や作り方を選びました。ここでは、その理由をお話しします。
+What you made doesn't stay on your own computer. It runs on someone else's screen, and they have fun with it. I chose these tools and habits to make that happy moment as easy to reach as possible. Here's why I picked each of them.
 
-## この 3 つを選んだ理由
+## Why these three
 
-![Go、Ebitengine、Kompou の 3 つが同じ大きさで並ぶ](images/gek.svg)
+![Go, Ebitengine and Kompou side by side, all the same size](images/gek.svg)
 
-### Go: 書いて、両方の OS 用にビルドします
+### Go: write it, and build it for both systems
 
-- 1 台のパソコンから、Windows 用も Mac 用も作れます。
-- C コンパイラがなくてもビルドできるので、準備は Go を入れるだけで済みます。
-- できあがるのは 1 つの実行ファイルです。遊ぶ人に「先にこれも入れてね」とお願いしなくても大丈夫です。
+- From one computer, you can build for both Windows and the Mac.
+- It builds without a C compiler, so all you need to set up is Go itself.
+- You get a single executable file. There's no need to ask players to "install this other thing first".
 
-### Ebitengine: 描いて、鳴らして、動かします
+### Ebitengine: draw it, hear it, run it
 
-- 同じコードが、Windows でも Mac でも動いてくれます。
-- 1 秒に 60 回「進める」と「描く」を呼ぶ、という小さな仕組みなので、覚えることが少なく、すぐに書き始められます。
-- 専用のエディターはなく、すべてがコードです。使い慣れたテキストエディターで作れます。
+- The same code runs on both Windows and the Mac.
+- It's a small idea, "update" and "draw" called 60 times a second, so there isn't much to learn before you can start.
+- There's no special editor. Everything is code, so the text editor you already like will do.
 
-### Kompou: インストーラーにして、届けます
+### Kompou: turn it into installers people can open
 
-- 1 つの定義から、Windows の `.msi` と Mac の `.pkg`、`.dmg` を作れます。
-- 受け取った人は、いつものアプリと同じように、入れて、開いて、いらなくなったら消せます。
-- インストーラーの定義もテキストなので、ゲームのコードと同じように Git で管理できます。
+- One definition makes the `.msi` for Windows and the `.pkg` and `.dmg` for the Mac.
+- For the people who receive it, it's like any other app: install it, open it, and remove it when they're done.
+- The definition of the installer is text as well, so it lives in Git right next to the code of your game.
 
-## 大切にしている 2 つのこと
+## Two things I care about
 
-### Code-made assets: 素材も、コードで作る
+### Code-made assets: the art and the sound are code, too
 
-絵が描けなくても、作曲ができなくても、心配いりません。丸と三角と短い音があれば、ちゃんとゲームになります。
+Can't draw? Can't write music? Please don't let that stop you. A circle, a triangle and a short beep are enough for a real game.
 
-- 色や形を変えたいときは、数字を書き換えてみるだけです。
-- どこを変えたのか、Git の差分であとから読み返せます。
-- 絵や音の素材を借りないので、その配布条件を調べる手間もかかりません（道具やライブラリの[ライセンス](SHARING.md#ライセンスも一緒に渡しましょう)は、別に守る必要があります）。
+- To change a color or a shape, just try a different number.
+- You can look back at what you changed in the Git history.
+- You don't borrow any pictures or sounds, so there are no asset licenses to look up. (The [licenses](SHARING.md#pass-the-licenses-along-too) of the tools and libraries still apply.)
 
-絵や音を作るのが好きな方は、もちろんそれを使ってください。Go の `embed` を使えば、ファイルを実行ファイルに含められます。
+If you enjoy making pictures or sounds, please do use them. Go's `embed` puts the files inside your executable.
 
-### One-command build: ビルドは、コマンド 1 つ
+### One-command build: one command makes it all
 
-配るまでの手順が長いと、だんだんおっくうになってしまいますよね。そこで、`scripts/build.sh`（Windows では `scripts\build.bat`）だけで、コンパイルからインストーラーまで終わるようにしています。
+When sharing takes a lot of steps, it slowly becomes a chore, doesn't it? So `scripts/build.sh` (`scripts\build.bat` on Windows) takes care of everything, from compiling to the installers.
 
-- 手順を覚えなくてよいので、半年後に戻ってきた自分でも、迷わず作り直せます。
-- 「少し直したから、もう一度送るね」と、気軽に言えるようになります。
+- There are no steps to remember, so when you come back in half a year, you can build it again without getting lost.
+- It becomes easy to say, "I fixed a little something, here's a new one!"
 
-## 取り替えても大丈夫です
+## It's fine to swap things out
 
-3 つがそろっていなければいけない、ということはありません。自分に合う形を、のんびり探してみてください。
+You don't have to use all three. Take your time and find the shape that suits you.
 
-- 3D にしたいなら、Ebitengine に Tetra3D のようなライブラリを足してみてください。
-- 近くにいる数人に渡すだけなら、インストーラーにせず、実行ファイルを ZIP で送るのも立派な方法です。そのときは、[ライセンス文](SHARING.md#ライセンスも一緒に渡しましょう)も忘れずに入れてください。
-- ゲーム以外のデスクトップアプリでも、ビルドと配布の部分はそのまま役に立つと思います。
+- If you want 3D, try adding a library such as Tetra3D to Ebitengine.
+- If you're only sharing with a few people nearby, sending the executable in a ZIP file is a perfectly good way, too. Just remember to put the [license texts](SHARING.md#pass-the-licenses-along-too) in with it.
+- If you're making a desktop app that isn't a game, the building and sharing parts should still be useful.
 
-「作って、渡して、遊んでもらう」にたどり着けるなら、どんな組み合わせでも大成功です。
+If you get to "Make it. Share it. Get it played.", any combination is a great success.
 
-## ほかの道具が向いているとき
+## When another tool may suit you better
 
-どんな道具にも、得意なことと苦手なことがあります。次のような場合は、ほかの道具のほうが楽しく作れるかもしれません。
+Every tool has things it's good at and things it isn't. In cases like these, you may have more fun with something else.
 
-| こんなとき | 理由 |
+| You'd like to | Why |
 | --- | --- |
-| ブラウザやスマートフォンで遊んでほしい | GEK Stack が対応しているのは、デスクトップだけです |
-| 画面を見ながら、マウスで部品を並べて作りたい | 専用のエディターがないので、Unity や Godot のほうが合うと思います |
-| 絵や 3D モデルをたくさん使う大きなゲーム | 素材を管理する仕組みは用意していません |
-| Linux で遊んでほしい | 次に対応する予定です。気長に待っていてもらえるとうれしいです |
+| Have people play in a browser or on a phone | GEK Stack only covers the desktop |
+| Place things with the mouse while you look at the screen | There's no editor here. I think Unity or Godot would suit you better |
+| Make a big game with lots of pictures or 3D models | There's nothing here to help you manage assets |
+| Have people play on Linux | It's planned next. I'd be grateful for your patience |

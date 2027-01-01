@@ -24,10 +24,10 @@ jobs:
       - run: |
           for block in "sh 1" "sh 2" "sh 3" "bat 1" "bat 2" "bat 3" "bat 4" "text 1"; do
             read -r lang n <<< "$block"
-            japanese=$(.github/scripts/quickstart.sh "$lang" "$n")
-            [ -n "$japanese" ]
-            for readme in README.en.md README.zh-CN.md; do
-              diff <(echo "$japanese") <(.github/scripts/quickstart.sh "$lang" "$n" "$readme")
+            english=$(.github/scripts/quickstart.sh "$lang" "$n")
+            [ -n "$english" ]
+            for readme in README.ja.md README.zh-CN.md; do
+              diff <(echo "$english") <(.github/scripts/quickstart.sh "$lang" "$n" "$readme")
             done
           done
 

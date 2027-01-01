@@ -1,47 +1,47 @@
-# 作り方の約束
+# How the template is laid out
 
-日本語 | [English](CONVENTIONS.en.md) | [简体中文](CONVENTIONS.zh-CN.md)
+English | [日本語](CONVENTIONS.ja.md) | [简体中文](CONVENTIONS.zh-CN.md)
 
-[template/](../template/) が従っている、フォルダの分け方とビルドの流れをまとめました。「約束」と呼んでいますが、「こうすると楽でしたよ」というおすすめくらいの気持ちで読んでください。合わないところは、遠慮なく変えてかまいません。
+Here's how [template/](../template/) arranges its folders, and how it builds. I call these conventions, but please read them as "this made things easier for me". Feel free to change whatever doesn't fit.
 
-ぜんぶ覚えなくても、ゲームは作れます。迷ったときに開いてもらえれば十分です。
+You can make a game without knowing all of this. Just come back when you're wondering about something.
 
-## 先に知っておいてほしいこと
+## Good to know first
 
-お急ぎの方は、この 4 つだけ知っておいてもらえれば大丈夫です。
+If you're in a hurry, these four are enough.
 
-1. 名前、バージョン、ID は `app.json` だけに書きます。あちこち直して回らなくて済みます。
-2. Git に入れるのは、人が書いたものだけです。ビルドで作られるものは `build/` と `dist/` に集まります。
-3. ビルドは「コンパイル → ステージング → パッケージ」の 3 段階で、段階ごとに出力先を分けます。
-4. ゲームのルールは、画面なしでテストできる場所に置いておきます。
+1. The name, the version and the IDs are written only in `app.json`, so you never have to hunt for other places to change.
+2. Only things that people write go into Git. Everything the build makes ends up in `build/` and `dist/`.
+3. A build has three stages, "compile → stage → package", and each has its own output folder.
+4. The rules of the game live where they can be tested without a screen.
 
-図の色は、どの道具が関わるかを表します。水色は Go、橙は Ebitengine、青は Kompou、灰色はそれ以外です。
+The colors in the figures show which tool is involved: light blue for Go, orange for Ebitengine, blue for Kompou, and gray for everything else.
 
-## フォルダの構成
+## The folders
 
 ```text
 .
-├── app.json             名前、バージョン、ID
-├── main.go              起動処理だけを書く
+├── app.json             the name, the version and the IDs
+├── main.go              starts the game, nothing more
 ├── go.mod / go.sum
-├── internal/            ゲーム本体
-│   ├── rules/           ルール。描画も音も使わない
-│   ├── game/            画面、入力、記録の保存
-│   ├── sound/           効果音を作って鳴らす
-│   └── icon/            アイコンを描く
+├── internal/            the game itself
+│   ├── rules/           the rules, without graphics or sound
+│   ├── game/            the screen, the input, saving the best score
+│   ├── sound/           makes and plays the sound effects
+│   └── icon/            draws the icon
 ├── cmd/
-│   └── build/           ビルドの本体
+│   └── build/           the build itself
 ├── installer/
-│   ├── installer.ts     インストーラーの定義
-│   ├── Info.plist       macOS の .app の情報（ひな形）
-│   ├── strings/         文言（言語ごと）
-│   └── pages/           案内文（言語ごと）
+│   ├── installer.ts     the definition of the installers
+│   ├── Info.plist       details of the macOS .app (a form to fill in)
+│   ├── strings/         the texts, for each language
+│   └── pages/           the closing words, for each language
 └── scripts/
-    ├── build.sh         ビルドの入口（Mac）
-    └── build.bat        ビルドの入口（Windows）
+    ├── build.sh         where a build starts (Mac)
+    └── build.bat        where a build starts (Windows)
 ```
 
-ビルドすると、次の 2 つができます。どちらも Git には入りません。もう一度ビルドすれば元どおりになりますので、いつでも気軽に消してください。
+A build makes the two folders below. Neither goes into Git, and building again brings them back, so feel free to delete them at any time.
 
 ```text
 build/
@@ -63,92 +63,90 @@ dist/
 
 ## `app.json`
 
-ゲームの名前やバージョンは、このファイルにまとまっています。自分のゲームにするときは、まずここを書き換えてみてください。
+The name and the version of your game are all in this file. When you make the game your own, this is a good place to start.
 
-![app.json の内容を、ゲーム、.exe、.app、インストーラー、dist/ のファイル名で使う](images/app-json.svg)
+![The game, the .exe, the .app, the installers and the file names in dist/ all come from app.json](images/app-json.svg)
 
-| 項目 | 内容 | 配ったあとに変えてよいか |
+| Key | What it is | Can it change after you've shared the game? |
 | --- | --- | --- |
-| `name` | 画面に出る名前。日本語も使える（[注意](SHARING.md#お渡しするファイル)） | 避けるのがおすすめです。インストール先のフォルダやアプリの名前も変わります |
-| `exe` | ファイル名。半角の英数字、`-`、`_` | 避けるのがおすすめです。記録の保存先が変わってしまいます |
-| `version` | `1.2.3` の形 | 新しい版を渡すたびに上げてください |
-| `maker` | 作者名 | 変えても大丈夫です |
-| `identifier` | Mac 用の ID。自分だけが使う文字列にする（例: `io.github.<ユーザー名>.<ゲーム名>`） | 変えないでください |
-| `upgradeCode` | Windows 用の ID。空にしておくと、最初のビルドが作って書き込む | 変えないでください |
+| `name` | The name people see. Other scripts work, too ([a note on that](SHARING.md#the-files-to-hand-over)) | Better not. The installation folder and the app would get a new name |
+| `exe` | The file name: plain letters, digits, `-` and `_` | Better not. The best score would be kept in a different place |
+| `version` | In the form `1.2.3` | Please raise it for every new version |
+| `maker` | Your name | Yes, that's fine |
+| `identifier` | The ID for the Mac. Choose one that only you use (such as `io.github.<your user name>.<your game>`) | Please don't change it |
+| `upgradeCode` | The ID for Windows. Leave it empty, and the first build makes one and writes it here | Please don't change it |
 
-自分の別のゲームをコピーして新しいゲームを始めるときは、`upgradeCode` を `""` に戻して、`identifier` も新しくしてください。同じ値のままだと、新しいゲームが、前のゲームの新しい版として扱われてしまうおそれがあります。うっかりしやすいところなので、気をつけてくださいね。
+When you start a new game from a copy of another game of yours, please set `upgradeCode` back to `""` and choose a new `identifier`. With the same values, the new game could be taken for a new version of the old one. It's an easy one to forget, so do keep an eye on it.
 
-## 置き場所の決め方
+## Where a file goes
 
-「このファイル、どこに置こう」と迷ったら、上から順に答えてみてください。
+When you wonder where to put a file, try answering these from the top.
 
-![人が編集するならソース側、go build の出力なら build/<GOOS>-<GOARCH>/、渡す完成品なら dist/、そのほかは build/staging/](images/where.svg)
+![Files that people edit go into the source folders, the output of go build into build/<GOOS>-<GOARCH>/, finished files into dist/, and everything else into build/staging/](images/where.svg)
 
-- `build/` の下は Go の値で分けます（`macos-arm64` ではなく `darwin-arm64`）。作る人が見る名前なので、Go の書き方に合わせました。
-- `dist/` のファイル名は `<exe>-<バージョン>-<OS>-<CPU>[-<言語>].<拡張子>` とします。こちらは受け取る人が見る名前なので、`macos`、`windows` と、なじみのある書き方にしています。
-- 例外は `rsrc_windows_amd64.syso` です。`.exe` にアイコンを入れるためのファイルで、`go build` が読めるように直下へ出力しています。Git には入らないので、気にしなくて大丈夫です。
+- The folders in `build/` use Go's own names (`darwin-arm64`, not `macos-arm64`), because the people who see them are the ones who write the code.
+- Files in `dist/` are named `<exe>-<version>-<system>-<CPU>[-<language>].<extension>`. The people who receive them see these, so they use the familiar `macos` and `windows`.
+- `rsrc_windows_amd64.syso` is the exception. It gives the `.exe` its icon, and it's written next to `main.go` so that `go build` can find it. It stays out of Git, so there's no need to worry about it.
 
-## Go のコード
+## The Go code
 
-- `main.go` には起動処理だけを書き、ゲームの中身は `internal/` に置いています。
-- フォルダは役割で分けます。`util` のような、中身のわからない名前を避けておくと、あとで探しやすくなります。
-- `rules` は、あえて Ebitengine を使わずに書いています。`go test ./...` で、画面を開かずに「必ずよけられるか」のようなルールを確かめられるので、安心して書き換えられます。
-- 使う向きは一方向にそろえています。どこを直すとどこに影響するのか、見通しがよくなります。
+- `main.go` only starts the game. The game itself lives in `internal/`.
+- Folders are divided by what they do. If you avoid vague names such as `util`, things are easier to find later.
+- `rules` is written without Ebitengine on purpose. `go test ./...` can check rules such as "can every spike be avoided?" without opening a screen, so you can make changes with confidence.
+- Packages use each other in one direction only. That makes it easier to see what a change will affect.
 
 ```text
 main → game → rules
           └→ sound
-main、cmd/build → icon
+main, cmd/build → icon
 ```
 
-## 記録とエラーの残し方
+## Where scores and errors are kept
 
-記録は、インストール先ではなく `os.UserConfigDir()` の下に保存しています。新しい版を入れても、記録が消えないようにするためです。
+The best score is saved under `os.UserConfigDir()`, not in the installation folder, so it's still there after a new version is installed.
 
-| OS | 保存先 |
+| System | Folder |
 | --- | --- |
 | Windows | `%AppData%\YourGame` |
 | macOS | `~/Library/Application Support/YourGame` |
 
-`best.txt` には最高点が、`error.log` には動かなかったときのエラーが入ります。Windows ではエラーを表示する場所がないので、ファイルに残すようにしました。「動かないよ」と言われたら、`error.log` を送ってもらうと手がかりになります。
+`best.txt` holds the best score, and `error.log` holds the error when the game couldn't run. Windows has nowhere to show such an error, so it's kept in a file. If someone tells you "it doesn't work", asking for their `error.log` will give you a clue.
 
-## ビルドの流れ
+## How a build works
 
 ```sh
-scripts/build.sh            # すべて
-scripts/build.sh windows    # .msi だけ
-scripts/build.sh macos      # .pkg と .dmg だけ
+scripts/build.sh            # everything
+scripts/build.sh windows    # only the .msi files
+scripts/build.sh macos      # only the .pkg and the .dmg
 ```
 
-Windows では、同じ引数で `scripts\build.bat` を使います。用意してもらうのは、Go と Kompou だけです。
+On Windows, use `scripts\build.bat` in the same way. All you need to have is Go and Kompou.
 
-![コンパイル、ステージング、パッケージの 3 段階](images/build-flow.svg)
+![The three stages: compile, stage, package](images/build-flow.svg)
 
-| 段階 | すること | 出力先 |
+| Stage | What happens | Output |
 | --- | --- | --- |
-| 1. コンパイル | OS と CPU の組み合わせごとに `go build` を実行する | `build/<GOOS>-<GOARCH>/` |
-| 2. ステージング | Mac 用の 2 つのバイナリを 1 つにまとめ、`.app` に組み立てる。Windows 用の `.exe` をコピーする | `build/staging/` |
-| 3. パッケージ | Kompou がインストーラーを作る | `dist/` |
+| 1. Compile | Runs `go build` for each system and CPU | `build/<GOOS>-<GOARCH>/` |
+| 2. Stage | Joins the two binaries for the Mac into one and builds the `.app`. Copies the `.exe` for Windows | `build/staging/` |
+| 3. Package | Kompou makes the installers | `dist/` |
 
-- 処理は `cmd/build` に Go で書きます。`build.sh` と `build.bat` は、それを呼んでいるだけです。Windows と Mac で同じ処理を 2 回書かなくて済みます。
-- 使ったライブラリのライセンス文をファイル名で探して集め、ゲームと一緒に入れます。1 つも見つからないライブラリがあるときは、ビルドを止めてお知らせします。見落とすこともあり、自分で足した絵や音、フォントの分は集めませんので、配る前に[渡し方](SHARING.md#ライセンスも一緒に渡しましょう)を見て確かめてください。
-- アイコンも、ビルドのたびに `internal/icon` のコードから作り直します。コードを変えれば、次のビルドで新しいアイコンになります。
-- Mac でビルドすると、`.app` に「だれの署名でもない」簡易な署名（ad-hoc 署名）が付きます。Windows でビルドしたときは付きませんが、そのままで大丈夫です。
-- 証明書で署名するときは、環境変数 `SIGNING_MACOS` と `SIGNING_WINDOWS` に設定ファイルを指定してください。手順は [署名](SIGNING.md) で紹介しています。
+- The work is written in Go, in `cmd/build`. `build.sh` and `build.bat` only call it, so nothing has to be written twice for Windows and the Mac.
+- The build looks for the license files of the libraries you use by name, and ships them with the game. If it finds none for a library, it stops and tells you. It can miss some, and it doesn't collect the licenses of pictures, sounds and fonts you add, so please check them yourself before you share the game, with the help of [Sharing your game](SHARING.md#pass-the-licenses-along-too).
+- The icon is drawn again from the code in `internal/icon` every time. Change the code, and the next build has your new icon.
+- On a Mac, the build gives the `.app` a simple signature that belongs to nobody (an ad hoc signature). A build on Windows leaves it out, and that's fine.
+- To sign with a certificate, set the environment variables `SIGNING_MACOS` and `SIGNING_WINDOWS` to your settings files. The steps are in [Signing](SIGNING.md).
 
-## こんなときは、ここを変えてください
+## When you want to change something
 
-「ここを変えたい」と思ったときの、手がかりにしてください。
+I hope this helps you find the right place.
 
-| したいこと | 変える場所 |
+| You'd like to | Where to look |
 | --- | --- |
-| アイコンを変える | `internal/icon/icon.go` の `at` |
-| 音を足す | `internal/sound/sound.go` |
-| 画像ファイルを使う | 使うパッケージの隣に置き、`//go:embed` で読み込む |
-| 説明文を変える | `installer/strings/`、`installer/pages/` |
-| インストーラーの画面に絵を入れる | `installer/installer.ts` の `ui` と `macos` |
-| モジュール名を変える | `go.mod` と、`yourgame/` で始まる import |
+| Change the icon | `at` in `internal/icon/icon.go` |
+| Add a sound | `internal/sound/sound.go` |
+| Use a picture file | Put it next to the package that uses it, and load it with `//go:embed` |
+| Change the descriptions | `installer/strings/` and `installer/pages/` |
+| Put a picture in the installer | `ui` and `macos` in `installer/installer.ts` |
+| Rename the module | `go.mod`, and the imports that start with `yourgame/` |
 
-モジュール名の `yourgame` は、遊ぶ人からは見えません。気にならなければ、そのままで大丈夫です。
-
-テンプレートのコメントとビルド中のメッセージは、いろいろな国の人が使えるように英語で書いています。
+The module name `yourgame` is never shown to players. If it doesn't bother you, it's fine to leave it.

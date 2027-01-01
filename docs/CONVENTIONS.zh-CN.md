@@ -1,6 +1,6 @@
 # 模板的结构和约定
 
-[日本語](CONVENTIONS.md) | [English](CONVENTIONS.en.md) | 简体中文
+[English](CONVENTIONS.md) | [日本語](CONVENTIONS.ja.md) | 简体中文
 
 这里整理了 [template/](../template/) 的文件夹划分方式和构建流程。虽然叫“约定”，不过请当作“我觉得这样做比较轻松”的建议来读。不合适的地方，尽管改掉。
 

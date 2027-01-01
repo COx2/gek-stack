@@ -1,27 +1,29 @@
 # YourGame
 
-輪の上を走って、トゲをよけながら星を集めるゲームです。スペースキー、クリック、ゲームパッドのボタンの、どれを押しても内側と外側が切り替わります。お好きなものでどうぞ。
+English | [日本語](README.ja.md)
 
-## 動かす
+Run around a ring, avoid the spikes and collect the stars. The space bar, a click and a gamepad button all do the same thing: they switch you between the inside and the outside. Use whichever you like.
+
+## Run it
 
 ```sh
 go run .
 go test ./...
 ```
 
-## 配布物を作る
+## Make the installers
 
-Go と [Kompou](https://cocotone.github.io/kompou/) を使います。先に入れておいてください。名前とバージョンは `app.json` に書いてあります。
+You need Go and [Kompou](https://cocotone.github.io/kompou/), so please install them first. The name and the version are in `app.json`.
 
 ```sh
 scripts/build.sh       # Mac
 scripts\build.bat      # Windows
 ```
 
-`dist/` に、Windows 用の `.msi` と、Mac 用の `.pkg`、`.dmg` ができあがります。だれかに渡して、遊んでもらってください。
+You'll find the `.msi` for Windows and the `.pkg` and `.dmg` for the Mac in `dist/`. Hand them to someone and let them play.
 
-インストーラーには、ビルドが見つけた Go や Ebitengine などのライセンス文を集めた `THIRD_PARTY_LICENSES.txt` が入ります。漏れがあるかもしれませんので、配る前に中身と、それぞれのライセンスの原文を確かめてください。`.exe` などの実行ファイルだけを渡すときは、`build/staging/` にある同じファイルを添えてください。
+The installers include `THIRD_PARTY_LICENSES.txt`, which collects the license texts that the build found for Go, Ebitengine and the other software in the game. Some may be missing, so before you share the game, please check the file and the licenses themselves. If you hand over only an executable, such as the `.exe`, include the same file from `build/staging/` with it.
 
 ---
 
-[GEK Stack](https://github.com/COx2/gek-stack) のテンプレートから作りました。テンプレートは 0BSD なので、この行も `LICENSE` も、気兼ねなく消したり書き換えたりしてください。
+Made from the [GEK Stack](https://github.com/COx2/gek-stack) template. The template is under 0BSD, so feel free to delete or change this line and `LICENSE`.

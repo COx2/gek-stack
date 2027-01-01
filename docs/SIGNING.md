@@ -1,43 +1,43 @@
-# 署名
+# Signing
 
-日本語 | [English](SIGNING.en.md) | [简体中文](SIGNING.zh-CN.md)
+English | [日本語](SIGNING.ja.md) | [简体中文](SIGNING.zh-CN.md)
 
-署名は、「だれが作ったファイルか」と「途中で書き換えられていないこと」を、OS が確かめられるようにする印です。言葉はむずかしそうですが、宅配便の差出人欄のようなものだと思ってもらえれば大丈夫です。
+A signature is a mark that lets the system check who made a file, and that nobody has changed it along the way. It may sound difficult, but you can think of it as the sender's name on a parcel.
 
-**署名がなくても渡せます。ただし、開けない人もいます。** 費用のかかるものなので、友だちに配り始めるときは、なくても大丈夫です。「遊べなかった」という人が出てきたら、ここに戻ってきてください。
+**You can share your game without one. But not everyone will be able to open it.** Signing costs money, so there's no need for it when you start sharing with friends. Come back here when someone tells you, "I couldn't play it."
 
-## 署名がないときに起こること
+## What happens without a signature
 
-| 相手のパソコン | 署名がないとき |
+| Their computer | Without a signature |
 | --- | --- |
-| Mac | 警告が出ますが、「システム設定」の「プライバシーとセキュリティ」から開けます |
-| 普通の Windows | 警告が出ますが、「詳細情報」→「実行」で開けます |
-| 「スマート アプリ コントロール」が有効な Windows 11 | 残念ながら、原則としてブロックされ、遊べません |
-| 会社や学校のパソコン | 管理者の設定によっては、開けないことがあります |
+| Mac | A warning appears, but it can be opened from "Privacy & Security" in System Settings |
+| Most Windows PCs | A warning appears, but "More info" and "Run anyway" open it |
+| Windows 11 with Smart App Control on | I'm afraid it's generally blocked, and they can't play |
+| A computer from work or school | It may not open, depending on the administrator's settings |
 
-## 選べる方法と費用
+## Your options and what they cost
 
-日本に住む個人が使えるかどうかを含めて、2026 年 12 月に調べてまとめました。費用や条件は変わることがありますので、申し込む前に、公式のページでも確かめてみてください。
+This is what I found in December 2026. Prices and conditions can change, and they can depend on where you live, so please check the official pages before you apply.
 
-| OS | 方法 | 費用の目安 | 個人で使えるか |
+| System | Way | Rough cost | Can an individual use it? |
 | --- | --- | --- | --- |
-| Mac | Apple Developer Program | 年 99 米ドル | 使えます |
-| Windows | 認証局の証明書（OV など） | 年 150〜300 米ドル | 認証局によって違います。申し込む前に確かめておくと安心です |
-| Windows | Microsoft の Artifact Signing | 月 9.99 米ドルから | 今のところ、米国とカナダに住む人だけです。日本では法人だけが使えます |
-| Windows | Microsoft Store で配る | 署名は無料 | 使えます。ただし MSIX 形式が必要です。GEK Stack が作る `.msi` を出すには、自分で署名しておく必要があります |
+| Mac | Apple Developer Program | 99 USD a year | Yes |
+| Windows | A certificate from a certificate authority (such as OV) | 150 to 300 USD a year | It depends on the authority, so it's best to ask before you apply |
+| Windows | Artifact Signing by Microsoft | From 9.99 USD a month | Only if you live in the USA or Canada for now. Organizations can use it in more countries |
+| Windows | The Microsoft Store | Signing is free | Yes, but it takes the MSIX format. To offer the `.msi` that GEK Stack makes, you need to sign it yourself first |
 
-署名すると、次のようなよいことがあります。
+Here's what a signature does for you.
 
-- **Mac**: 署名して Apple の公証を受けると、「開発元を確認できない」という警告が出なくなります。受け取った人は、ずっと気軽に開けるようになります。
-- **Windows**: 作者名が表示され、「スマート アプリ コントロール」が有効なパソコンでも動きます。「Windows によって PC が保護されました」に似た警告は、使う人が増えるまで出ることがあります。
+- **Mac**: when your game is signed and notarized by Apple, the warning about an unknown developer goes away. It becomes much easier for people to open.
+- **Windows**: your name is shown, and the game runs even where Smart App Control is on. A warning like "Windows protected your PC" can still appear until enough people have used it.
 
-どちらから始めるか迷ったら、効果がはっきりしている Mac からがおすすめです。
+If you're not sure where to start, I'd suggest the Mac, where the effect is clear.
 
-ひとつだけ、気をつけてほしいことがあります。個人で証明書を取ると、作者名として**本名が表示されます**。ハンドルネームで活動している方は、申し込む前に、それでもよいかどうかをゆっくり考えてみてください。
+There's one thing to be careful about. When you get a certificate as an individual, **your real name is shown** as the maker. If you go by another name online, please take your time to decide whether you're comfortable with that before you apply.
 
-## はじめる前の準備
+## Before you start
 
-署名の設定は OS ごとに別のファイルです。`app.json` と同じ場所に `signing/` フォルダを作り、設定と証明書をまとめて入れておきましょう。テンプレートでは、このフォルダが Git に入らないようにしてありますので、うっかり公開してしまう心配を減らせます。
+Each system has its own settings file for signing. Make a `signing/` folder next to `app.json`, and keep the settings and certificates together there. The template keeps this folder out of Git, so you're less likely to publish it by accident.
 
 ```text
 signing/
@@ -45,27 +45,27 @@ signing/
 └── windows.json
 ```
 
-設定ファイルには、パスワードを書かなくて大丈夫です。必要なときは環境変数の**名前**だけを書いて、パスワードそのものは環境変数に入れておきます。
+You don't write passwords in the settings files. Where one is needed, you write only the **name** of an environment variable, and keep the password itself in that variable.
 
-## Mac 用に署名するときは
+## Signing for the Mac
 
-Mac で作業する場合の手順です。Xcode を使いますので、先に入れておいてください。手順は多めですが、1 から 5 までは最初の 1 回だけで済みます。
+These are the steps when you work on a Mac. They use Xcode, so please install it first. It may look like a lot, but you only do steps 1 to 5 once.
 
-1. [Apple Developer Program](https://developer.apple.com/jp/programs/) に登録します。審査に時間がかかることもあるので、余裕をもって進めてください。
-2. Xcode の設定のアカウント画面で、**Developer ID Application** と **Developer ID Installer** の 2 つの証明書を作ります。前のほうはゲームに、後ろのほうはインストーラーに使います。
-3. 証明書の名前を確かめておきます。
+1. Join the [Apple Developer Program](https://developer.apple.com/programs/). It can take a while to be approved, so give yourself some time.
+2. In the accounts section of Xcode's settings, make two certificates: **Developer ID Application** and **Developer ID Installer**. The first is for the game, the second for the installer.
+3. Look up the names of your certificates.
 
    ```sh
    security find-identity -v
    ```
 
-4. 公証に使うログイン情報を保存します。パスワードを聞かれたら、Apple Account の「アプリ用パスワード」を入れます。
+4. Save the login that notarization uses. When it asks for a password, enter an app-specific password of your Apple Account.
 
    ```sh
-   xcrun notarytool store-credentials gek-notary --apple-id <メールアドレス> --team-id <チーム ID>
+   xcrun notarytool store-credentials gek-notary --apple-id <your email> --team-id <your team ID>
    ```
 
-5. `signing/macos.json` を作ります。`identity` は、手順 3 で出た名前に書き換えてください。
+5. Make `signing/macos.json`. Replace each `identity` with the names from step 3.
 
    ```json
    {
@@ -76,35 +76,35 @@ Mac で作業する場合の手順です。Xcode を使いますので、先に�
    }
    ```
 
-6. いよいよビルドです。Apple からの返事を待つので、いつもより時間がかかります。お茶でも飲みながら待っていてください。
+6. Time to build! It waits for an answer from Apple, so it takes longer than usual. How about a cup of tea?
 
    ```sh
    SIGNING_MACOS=signing/macos.json scripts/build.sh macos
    ```
 
-7. 最後に結果を確かめます。`accepted` と `Notarized Developer ID` が出れば成功です。おつかれさまでした。
+7. Finally, check the result. If you see `accepted` and `Notarized Developer ID`, it worked. Well done!
 
    ```sh
    spctl --assess --type open --context context:primary-signature -vv dist/YourGame-0.1.0-macos-universal.dmg
    ```
 
-Windows で Mac 用に署名することもできます。その場合は、`apple` の代わりに `rcodesign` という道具を使います。くわしい書き方は、[Kompou の文書](https://github.com/cocotone/kompou/blob/main/docs/signing.md)にあります。
+You can also sign for the Mac from Windows. In that case you use a tool called `rcodesign` instead of `apple`. The details are in the [Kompou documentation](https://github.com/cocotone/kompou/blob/main/docs/signing.md).
 
-## Windows 用に署名するときは
+## Signing for Windows
 
-証明書の鍵は、専用の USB トークンか、認証局のクラウドに保管されます。どちらになるかで手順が変わりますので、当てはまるほうを読んでください。
+The key of your certificate is kept either on a special USB token or in the cloud of the certificate authority. The steps are different, so please read the part that fits yours.
 
-### USB トークンの場合
+### With a USB token
 
-Windows で作業します。トークンのドライバーと、`signtool` を含む Windows SDK を、先に入れておいてください。
+You do this on Windows. Please install the driver of the token and the Windows SDK, which includes `signtool`, first.
 
-1. PowerShell で、証明書の拇印（Thumbprint）を確かめます。証明書を見分けるための番号のことです。
+1. In PowerShell, look up the thumbprint of your certificate. It's a number that tells certificates apart.
 
    ```powershell
    Get-ChildItem Cert:\CurrentUser\My
    ```
 
-2. `signing\windows.json` を作ります。`urls` は、証明書を買った認証局のタイムスタンプサーバーに書き換えてください。
+2. Make `signing\windows.json`. Replace the address in `urls` with the timestamp server of the authority you bought the certificate from.
 
    ```json
    {
@@ -114,43 +114,43 @@ Windows で作業します。トークンのドライバーと、`signtool` を�
    }
    ```
 
-3. 準備ができたら、コマンド プロンプトでビルドします。
+3. When you're ready, build in Command Prompt.
 
    ```bat
    set SIGNING_WINDOWS=signing\windows.json
    scripts\build.bat windows
    ```
 
-4. PowerShell で結果を確かめます。`Status` が `Valid` なら成功です。おつかれさまでした。
+4. Check the result in PowerShell. If `Status` is `Valid`, it worked. Well done!
 
    ```powershell
    Get-AuthenticodeSignature dist\*.msi
    ```
 
-### 認証局のクラウドの場合
+### With the cloud of a certificate authority
 
-`jsign` という道具を使うと、Mac からでも署名できます。設定は認証局ごとに違いますので、[Kompou の文書](https://github.com/cocotone/kompou/blob/main/docs/signing.md)の例を参考にしてみてください。
+With a tool called `jsign`, you can sign from a Mac as well. The settings are different for each authority, so please use the examples in the [Kompou documentation](https://github.com/cocotone/kompou/blob/main/docs/signing.md) as a guide.
 
-## 両方に署名したいときは
+## Signing for both
 
-両方の設定ができたら、同時に指定できます。片方だけでもかまいません。その場合、もう片方は署名なしで作られます。
+Once you have both settings, you can use them together. One is fine, too. The installers for the other system are then made without a signature.
 
 ```sh
 SIGNING_MACOS=signing/macos.json SIGNING_WINDOWS=signing/windows.json scripts/build.sh
 ```
 
-## 大切にしてほしいこと
+## Please take good care of these
 
-証明書は、いわば自分の印鑑です。次の 3 つだけは、大切にしてください。
+A certificate is like your own handwritten signature. There are just three things to look after.
 
-- 証明書、鍵、パスワードは、Git に入れず、だれにも渡さないでください。もし漏れてしまったら、あわてず、すぐに発行元へ連絡して無効にしてもらいましょう。
-- 署名したあとのファイルは、書き換えないでください。署名が無効になってしまいます。
-- 署名した版も、渡す前にほかのパソコンで一度開いてみると安心です。
+- Please keep certificates, keys and passwords out of Git, and don't hand them to anyone. If one does leak, stay calm, and contact the issuer right away to have it revoked.
+- Please don't change a file after it's signed. The signature would no longer be valid.
+- Even with a signature, it's reassuring to open the installer once on another computer before you share it.
 
-## 参考にしたページ
+## Pages I used
 
-- [Apple Developer Program への登録（Apple、英語）](https://developer.apple.com/support/enrollment/)
-- [Windows のコード署名の選択肢（Microsoft、英語）](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)
-- [Artifact Signing を使える地域（Microsoft、英語）](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart)
-- [SmartScreen の評判（Microsoft）](https://learn.microsoft.com/ja-jp/windows/apps/package-and-deploy/smartscreen-reputation)
-- [スマート アプリ コントロール（Microsoft）](https://learn.microsoft.com/ja-jp/windows/apps/develop/smart-app-control/overview)
+- [Enrolling in the Apple Developer Program (Apple)](https://developer.apple.com/support/enrollment/)
+- [Code signing options for Windows (Microsoft)](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)
+- [Where Artifact Signing is available (Microsoft)](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart)
+- [SmartScreen reputation (Microsoft)](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+- [Smart App Control (Microsoft)](https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/overview)

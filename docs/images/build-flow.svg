@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402" role="img" aria-label="ビルドの 3 段階。コンパイルで 3 つのバイナリを作り、ステージングで組み立て、パッケージで .dmg、.pkg、日本語と英語の .msi を作る" font-family="system-ui,-apple-system,'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif">
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402" role="img" aria-label="The three stages of a build: compiling makes three binaries, staging puts them together, packaging makes the .dmg, the .pkg and the .msi files" font-family="system-ui,-apple-system,'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif">
 <style>
 svg{--d-bg:#fff;--d-ink:#15181b;--d-muted:#5c6166;--d-rule:#c4c7ca;--d-plain:#ebebe9;--d-mid:#cfd0ce;--d-go:#00add8;--d-ebi:#db5620;--d-kom:#1a47b8;--d-on:#15181b;--d-onk:#fff}
 @media(prefers-color-scheme:dark){svg{--d-bg:#121416;--d-ink:#f1f1ef;--d-muted:#a6a9ac;--d-rule:#45494d;--d-plain:#26292c;--d-mid:#3d4145;--d-go:#00add8;--d-ebi:#db5620;--d-kom:#3361d8;--d-on:#15181b;--d-onk:#fff}}
 </style>
 <rect width="800" height="402" fill="var(--d-bg)"/>
-<text x="20" y="36" font-size="18" font-weight="700" fill="var(--d-ink)">コンパイル</text>
+<text x="20" y="36" font-size="18" font-weight="700" fill="var(--d-ink)">Compile</text>
 <text x="20" y="58" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-muted)">build/&lt;GOOS&gt;-&lt;GOARCH&gt;/</text>
 <rect x="20" y="68" width="220" height="5" fill="var(--d-go)"/>
-<text x="300" y="36" font-size="18" font-weight="700" fill="var(--d-ink)">ステージング</text>
+<text x="300" y="36" font-size="18" font-weight="700" fill="var(--d-ink)">Stage</text>
 <text x="300" y="58" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-muted)">build/staging/</text>
 <rect x="300" y="68" width="220" height="5" fill="var(--d-mid)"/>
-<text x="580" y="36" font-size="18" font-weight="700" fill="var(--d-ink)">パッケージ</text>
+<text x="580" y="36" font-size="18" font-weight="700" fill="var(--d-ink)">Package</text>
 <text x="580" y="58" font-size="12.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-muted)">dist/</text>
 <rect x="580" y="68" width="200" height="5" fill="var(--d-kom)"/>
 <rect x="20" y="84" width="220" height="58" fill="var(--d-go)"/>
@@ -21,17 +21,17 @@ svg{--d-bg:#fff;--d-ink:#15181b;--d-muted:#5c6166;--d-rule:#c4c7ca;--d-plain:#eb
 <text x="30" y="190.6" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-on)">YourGame</text>
 <rect x="20" y="240" width="220" height="58" fill="var(--d-plain)"/>
 <text x="30" y="265.5" font-size="14" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-ink)">cmd/build</text>
-<text x="30" y="286" font-size="12.5" fill="var(--d-ink)">アイコンとライセンス文を作る</text>
+<text x="30" y="286" font-size="12.5" fill="var(--d-ink)">Makes the icon and licenses</text>
 <rect x="20" y="324" width="220" height="58" fill="var(--d-go)"/>
 <text x="30" y="349.5" font-size="14" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-on)">windows-amd64/</text>
 <text x="30" y="370.6" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-on)">YourGame.exe</text>
 <rect x="300" y="84" width="220" height="118" fill="var(--d-mid)"/>
 <text x="312" y="114.1" font-size="16" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-ink)">macos/*.app</text>
-<text x="312" y="134.6" font-size="12.5" fill="var(--d-ink)">2 つを 1 つにまとめ、</text>
-<text x="312" y="151.1" font-size="12.5" fill="var(--d-ink)">.app に組み立てる</text>
+<text x="312" y="134.6" font-size="12.5" fill="var(--d-ink)">Joins the two into one</text>
+<text x="312" y="151.1" font-size="12.5" fill="var(--d-ink)">and builds the .app</text>
 <rect x="300" y="240" width="220" height="58" fill="var(--d-mid)"/>
-<text x="310" y="265.5" font-size="14" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-ink)">icon、LICENSES</text>
-<text x="310" y="286" font-size="12.5" fill="var(--d-ink)">両方の OS で使う</text>
+<text x="310" y="265.5" font-size="14" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-ink)">icon, LICENSES</text>
+<text x="310" y="286" font-size="12.5" fill="var(--d-ink)">Used for both systems</text>
 <rect x="300" y="324" width="220" height="58" fill="var(--d-mid)"/>
 <text x="310" y="349.5" font-size="14" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-ink)">windows/</text>
 <text x="310" y="370.6" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="var(--d-ink)">YourGame.exe</text>
@@ -43,7 +43,7 @@ svg{--d-bg:#fff;--d-ink:#15181b;--d-muted:#5c6166;--d-rule:#c4c7ca;--d-plain:#eb
 <path d="M297 269L289 264.5L289 273.5Z" fill="var(--d-ink)"/>
 <path d="M242 353L297 353" fill="none" stroke="var(--d-ink)" stroke-width="1.5"/>
 <path d="M297 353L289 348.5L289 357.5Z" fill="var(--d-ink)"/>
-<text x="252" y="344" font-size="12" fill="var(--d-ink)">コピー</text>
+<text x="252" y="344" font-size="12" fill="var(--d-ink)">copy</text>
 <path d="M410 238L410 204" fill="none" stroke="var(--d-ink)" stroke-width="1.5"/>
 <path d="M410 204L405.5 212L414.5 212Z" fill="var(--d-ink)"/>
 <rect x="580" y="84" width="200" height="58" fill="var(--d-kom)"/>
