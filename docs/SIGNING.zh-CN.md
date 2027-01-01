@@ -1,6 +1,6 @@
 # 签名
 
-[日本語](SIGNING.md) | [English](SIGNING.en.md) | 简体中文
+[English](SIGNING.md) | [日本語](SIGNING.ja.md) | 简体中文
 
 签名是一种标记，让系统可以确认“文件是谁做的”，以及“中途有没有被改过”。听起来有点难，不过把它想成快递上的寄件人姓名就可以了。
 

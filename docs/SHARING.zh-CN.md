@@ -1,6 +1,6 @@
 # 把游戏发给别人
 
-[日本語](SHARING.md) | [English](SHARING.en.md) | 简体中文
+[English](SHARING.md) | [日本語](SHARING.ja.md) | 简体中文
 
 这份说明会陪你把做好的游戏交给别人，直到对方顺利打开。难得做出了一个游戏，我们稍微准备一下，让对方收到时也开开心心的。
 
